@@ -312,7 +312,7 @@ If nodes hash to unevenly spaced slots, some nodes own much larger key ranges th
 
 ![Nodes at slots 3, 5, and 15: node 2 owns far more slots than node 0 or node 1](https://pulkit.blog/assets/content/blogs/consistent-hashing/slots-uneven.webp)
 
-Node 0 owns slots 16, 0, 1, 2, 3 (5 slots). Node 1 owns slots 4, 5 (2 slots). Node 2 owns slots 6-15 (10 slots).
+Node 0 owns slots 0-3 (4 slots). Node 1 owns slots 4, 5 (2 slots). Node 2 owns slots 6-15 (10 slots).
 
 Node 2 handles 5x more keys than node 1!
 
