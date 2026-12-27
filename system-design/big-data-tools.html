@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-script="/scripts/writing.js?v=2nyvp9eesgz6v" class="post">
+  <head>
+    <meta charset="utf-8" />
+    <title>Introduction to Big Data Tools</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Learn why big data processing exists, how distributed computing works, and why tools like Apache Spark handle the heavy lifting so you can focus on business logic." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#e9e9e7" />
+    <link rel="canonical" href="https://pulkit.blog/system-design/big-data-tools" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Introduction to Big Data Tools" />
+    <meta property="og:description" content="Learn why big data processing exists, how distributed computing works, and why tools like Apache Spark handle the heavy lifting so you can focus on business logic." />
+    <meta property="og:url" content="https://pulkit.blog/system-design/big-data-tools" />
+    <meta property="og:image" content="https://pulkit.blog/assets/cards/writing-system-design-big-data-tools.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Introduction to Big Data Tools" />
+    <meta property="og:site_name" content="Pulkit" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@puulkit" />
+    <link rel="alternate" type="application/atom+xml" title="Pulkit" href="/feed.xml" />
+    <link rel="alternate" type="text/markdown" href="/system-design/big-data-tools.md" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Introduction to Big Data Tools","description":"Learn why big data processing exists, how distributed computing works, and why tools like Apache Spark handle the heavy lifting so you can focus on business logic.","datePublished":"2026-01-24","url":"https://pulkit.blog/system-design/big-data-tools","author":{"@type":"Person","name":"Pulkit","url":"https://pulkit.page/","jobTitle":"Software Engineer","sameAs":["https://x.com/puulkit","https://github.com/pulkitxm","https://www.linkedin.com/in/pulkitxm"]}}</script>
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/covers/touch-icon.png" />
+    <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/geist-pixel.woff2" as="font" type="font/woff2" crossorigin />
+
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <script>(()=>{var v=new Set(["pulkit.page","pulkit.blog"]);var s=document.documentElement,h="portfolio-theme",d="flight",y=matchMedia("(prefers-color-scheme: dark)"),f=0;function l(e,t,n){try{e.setItem(t,n)}catch{}}function u(e,t){try{return e.getItem(t)}catch{return null}}function H(){let e=new URL(location.href),t=e.searchParams.get("theme");if(t==="light"||t==="dark")l(localStorage,h,t),e.searchParams.delete("theme"),history.replaceState(history.state,"",e)}function g(){let e=u(localStorage,h),t=e==="light"||e==="dark"?e:y.matches&&"dark";s.dataset.theme=t||"light",document.querySelector('meta[name="theme-color"]')?.setAttribute("content",t==="dark"?"#0c0c0c":"#e9e9e7"),document.dispatchEvent(new Event("theme"))}function L({target:e}){let t=e.closest("a[href]"),n=u(localStorage,h);if(t&&n&&t.host!==location.host&&v.has(t.host)){let o=new URL(t.href);o.searchParams.set("theme",n),t.href=o.href}}function T(e,...t){for(let n of t){let o=n&&new URL(n,location.href).pathname,c=[...document.querySelectorAll("[data-picture]")].find((r)=>{let i=r.getBoundingClientRect();return r.dataset.picture===o&&i.width>0&&i.bottom>0&&i.top<innerHeight&&(!e||r.checkVisibility({opacityProperty:!0}))});if(c)return c}return}function E(e){e.style.viewTransitionName="picture",e.querySelector("img")?.classList.add("shown","whole")}function w(e){if(e.matches(".stage, .slot"))return e.matches(".stage")?"banner":"dots";return e.matches(".ghost, .wall *, .wall-photo")?"crop":""}function b(e){let t=e&&new URL(e,location.href).pathname;return[...document.querySelectorAll(`a[href="${t}"] strong, [data-title="${t}"]`)].find((n)=>{let o=n.getBoundingClientRect();return o.width>0&&o.bottom>0&&o.top<innerHeight&&!n.closest(".notch, .finder")})}function S(){return document.querySelector("main h1:not(.sr-only)")}function M(e){if(e.style.viewTransitionName="",e.classList.contains("ghost"))e.remove()}H();g();s.classList.add("js");addEventListener("click",L,{capture:!0});addEventListener("auxclick",L,{capture:!0});y.addEventListener("change",g);document.addEventListener("turn",()=>{l(localStorage,h,s.dataset.theme==="dark"?"light":"dark"),g()});if(document.referrer.startsWith(`${location.origin}/`)){let e=document.createElement("link");if(e.rel="expect",e.setAttribute("href","#end"),e.setAttribute("blocking","render"),document.head.append(e),s.dataset.script){let t=document.createElement("script");t.type="module",t.src=s.dataset.script,t.setAttribute("blocking","render"),document.head.append(t)}}function k(){return`place-${globalThis.navigation?.currentEntry?.key}`}var A=k();addEventListener("pagehide",()=>l(sessionStorage,A,String(scrollY)));addEventListener("pageswap",(e)=>{let t=e.activation?.entry?.url;if(!(e.viewTransition&&t)){l(sessionStorage,d,"");return}let n=T(!0,t,location.href),o=b(t),c=o??S();if(n)E(n);if(c&&!n)c.style.viewTransitionName="title";l(sessionStorage,d,`${n?`picture ${w(n)}`:""} ${o?"link":"heading"}`)});addEventListener("pagereveal",(e)=>{f+=1;let{from:t,navigationType:n}=globalThis.navigation?.activation??{},o=t?.url,c=n==="traverse"&&u(sessionStorage,k());if(c)scrollTo({top:Number(c),behavior:"instant"});let r=e.viewTransition?u(sessionStorage,d)??"":"";l(sessionStorage,d,"");for(let a of document.querySelectorAll("[data-picture], [data-title], main h1, a strong"))a.style.viewTransitionName="";let i=r.includes("picture")?T(!1,location.href,o):void 0,p=S(),m=r.includes("link")?p:r&&b(o)||p;if(i)E(i),e.viewTransition?.finished.finally(()=>M(i));if(r&&m&&!i)m.style.viewTransitionName="title",e.viewTransition?.finished.finally(()=>{m.style.viewTransitionName=""});s.classList.toggle("flying",Boolean(r)),s.classList.toggle("carried",Boolean(i));for(let a of["banner","dots","crop"])s.classList.toggle(`from-${a}`,Boolean(i)&&r.includes(a)),s.classList.toggle(`to-${a}`,i!==void 0&&w(i)===a);if(f>1)s.classList.toggle("again",f%2===0),document.dispatchEvent(new Event("arrive"));for(let a of document.querySelectorAll(".ghost"))if(a!==i)a.remove()});})();</script>
+    <link rel="stylesheet" href="/styles.css?v=1qobwzdnwo7ij" />
+    <link rel="stylesheet" href="/writing.css?v=3nkohnhkas75l" /><script type="module" src="/assets/embeds/code-copy.js" fetchpriority="low"></script><script type="module" src="/assets/embeds/lightbox.js" fetchpriority="low"></script>
+    <script type="module" src="/scripts/site.js?v=244a7uwk2gzig"></script>
+    <script type="module" src="/scripts/writing.js?v=2nyvp9eesgz6v"></script>
+    <script async fetchpriority="low" type="module" src="/assets/analytics.js" data-posthog-key="phc_yn1DLrbbqGdJKftoKBi4I11TjhTibsD8eNilS2Byjk8" data-posthog-host="https://us.i.posthog.com" data-posthog-ignore="3136ade3c8e772cbc67a344708eed0f794b07fe5554a6355f90a572e5a3c2d4c"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="notch">
+      <div class="notch-bar">
+        <a class="home-link" href="https://pulkit.page" aria-label="Pulkit, home">p<span>ulkit</span></a>
+        <nav aria-label="Main">
+          <a href="https://pulkit.page/projects">Projects</a><a href="/" aria-current="page">Writing</a><a href="https://pulkit.page/tools">Tools</a><a href="https://pulkit.page/about">About</a>
+        </nav>
+        <button type="button" data-theme-toggle aria-label="Switch between light and dark">
+          <svg class="sun" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 4h4v4H4zM5 0h2v2H5zM5 10h2v2H5zM0 5h2v2H0zM10 5h2v2h-2zM1 1h2v2H1zM9 1h2v2H9zM1 9h2v2H1zM9 9h2v2H9z" /></svg>
+          <svg class="moon" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1h3v1H6v1H5v3h1v1h1v1h3V7h1v2h-1v1H9v1H4v-1H3V9H2V8H1V4h1V3h1V2h1z" /></svg>
+        </button>
+        <button type="button" data-find aria-label="Search" aria-keyshortcuts="Meta+K Control+K">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1h4v1H3zM2 2h1v1H2zM7 2h1v1H7zM1 3h1v4H1zM8 3h1v4H8zM2 7h1v1H2zM7 7h1v1H7zM3 8h4v1H3zM8 8h1v1H8zM9 9h1v1H9zM10 10h1v1h-1z" /></svg>
+        </button>
+      </div>
+      <div class="notch-live" aria-hidden="true"><p><i></i><strong></strong><span></span></p></div>
+    </header>
+    <main id="main" class="page railed">
+      <header class="page-top enter">
+        <div>
+          <h1>Introduction to Big Data Tools</h1>
+          <div class="intro-line"><a href="/system-design">System Design</a>
+          <time datetime="2026-01-24">January 24, 2026</time>
+          <span>7 min read</span></div>
+        </div>
+
+      </header>
+      <aside class="rail enter"><p class="rail-title" aria-hidden="true"><span>Introduction to Big Data Tools</span></p>
+        <nav class="contents" aria-label="On this page">
+          <ol>
+            <li><a href="#tl-dr" data-group="tl-dr">TL;DR</a></li><li><a href="#the-problem" data-group="the-problem">The Problem</a></li><li><a href="#word-frequency-a-simple-example" data-group="word-frequency-a-simple-example">Word Frequency: A Simple Example</a></li><li class="deep"><a href="#approach-1-simple" data-group="word-frequency-a-simple-example">Approach 1: Simple</a></li><li class="deep"><a href="#approach-2-threads" data-group="word-frequency-a-simple-example">Approach 2: Threads</a></li><li class="deep"><a href="#approach-3-distributed-computing" data-group="word-frequency-a-simple-example">Approach 3: Distributed Computing</a></li><li><a href="#the-coordinator-pattern" data-group="the-coordinator-pattern">The Coordinator Pattern</a></li><li><a href="#why-we-need-big-data-tools" data-group="why-we-need-big-data-tools">Why We Need Big Data Tools</a></li><li><a href="#apache-spark" data-group="apache-spark">Apache Spark</a></li><li class="deep"><a href="#example-data-warehouse-etl" data-group="apache-spark">Example: Data Warehouse ETL</a></li><li class="deep"><a href="#example-event-enrichment" data-group="apache-spark">Example: Event Enrichment</a></li><li><a href="#other-big-data-tools" data-group="other-big-data-tools">Other Big Data Tools</a></li><li><a href="#the-core-concept" data-group="the-core-concept">The Core Concept</a></li><li><a href="#practice" data-group="practice">Practice</a></li><li><a href="#key-takeaways" data-group="key-takeaways">Key Takeaways</a></li><li><a href="#conclusion" data-group="conclusion">Conclusion</a></li>
+          </ol>
+        </nav>
+        <div class="progress">
+          <span class="minutes" data-minutes aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <small data-read>0% read</small>
+        </div>
+        <div class="share">
+          <a href="https://x.com/intent/post?url=https%3A%2F%2Fpulkit.blog%2Fsystem-design%2Fbig-data-tools&amp;text=Introduction%20to%20Big%20Data%20Tools" target="_blank" rel="noopener">Share on X</a>
+          <button type="button" data-copy="https://pulkit.blog/system-design/big-data-tools">Copy link</button>
+        </div></aside>
+      <div class="content enter"><article class="article"><p class="mt-0 mb-6">Big data processing is all about a set of tools that help you process data in a distributed fashion. When one machine is not capable of processing a huge amount of data, we do divide and conquer.</p>
+<p class="mt-0 mb-6">That&#39;s it. That&#39;s big data processing.</p>
+<h2 id="tl-dr" class="mt-12 text-xl font-semibold leading-tight tracking-tight">TL;DR</h2><ul class="mt-0 mb-6">
+<li><strong>Big data processing</strong> = divide and conquer when one machine isn&#39;t enough</li>
+<li><strong>Commodity hardware</strong>: Regular general-purpose machines, not specialized expensive hardware</li>
+<li><strong>The problem</strong>: Data too large to fit on one machine, or computation too slow on a single machine</li>
+<li><strong>The solution</strong>: Distribute the workload across multiple machines</li>
+<li><strong>Coordinator pattern</strong>: One node coordinates, others execute</li>
+<li><strong>Why tools exist</strong>: They handle failures, recovery, scaling, completion, and cleanup</li>
+<li><strong>You focus on</strong>: Business logic only</li>
+<li><strong>Start with</strong>: Apache Spark. It&#39;s the most essential big data tool</li>
+</ul>
+<h2 id="the-problem" class="mt-12 text-xl font-semibold leading-tight tracking-tight">The Problem</h2><p class="mt-0 mb-6">Companies use big data tools to process massive amounts of data and extract insights. Train machine learning models. Move data across databases. Feed data into sales systems, advertisement platforms, and everything else.</p>
+<p class="mt-0 mb-6">Big data processing isn&#39;t just about sums, counts, mins, and maxes. It&#39;s about copying data to other places, transforming data, enriching data. All of this on commodity hardware.</p>
+<p class="mt-0 mb-6"><strong>Commodity hardware</strong> means normal general-purpose computation machines you get on any cloud. Not specialized hardware. Specialized hardware is expensive. Commodity hardware is everywhere.</p>
+<h2 id="word-frequency-a-simple-example" class="mt-12 text-xl font-semibold leading-tight tracking-tight">Word Frequency: A Simple Example</h2><p class="mt-0 mb-6">Let&#39;s count word frequency. You have a 1 TB text dataset. For each word, you want to know how many times it occurred.</p>
+<h3 id="approach-1-simple" class="mt-8 text-lg leading-tight tracking-tight">Approach 1: Simple</h3><p class="mt-0 mb-6">The simple approach:</p>
+<ol class="mt-0 mb-6">
+<li>Load the entire 1 TB dataset on one machine</li>
+<li>Read character by character</li>
+<li>When you encounter a space, update an in-memory hash table</li>
+</ol>
+<div class="relative mt-0 mb-6" data-code-block><pre tabindex="0" class="m-0 overflow-x-auto rounded-lg border border-line bg-surface p-5 whitespace-normal [--pre-line:1lh]"><code class="language-typescript block w-max min-w-full rounded-sm [font:0.84em/1.65_var(--font-mono)] [tab-size:2]"><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-k">const</span> wordFreq<span class="text-syn-o">:</span> <span class="text-syn-t">Map</span><span class="text-syn-u">&lt;</span><span class="text-syn-t">string</span><span class="text-syn-u">,</span> <span class="text-syn-t">number</span><span class="text-syn-u">&gt;</span> <span class="text-syn-o">=</span> <span class="text-syn-o">new</span> <span class="text-syn-f">Map</span><span class="text-syn-u">();</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-k">function</span> <span class="text-syn-f">processWord</span><span class="text-syn-u">(</span>word<span class="text-syn-o">:</span> <span class="text-syn-t">string</span><span class="text-syn-u">)</span><span class="text-syn-o">:</span> <span class="text-syn-t">void</span> <span class="text-syn-u">{</span></span><span class="block leading-(--pre-line) whitespace-pre">  <span class="text-syn-k">const</span> count <span class="text-syn-o">=</span> wordFreq<span class="text-syn-u">.</span><span class="text-syn-f">get</span><span class="text-syn-u">(</span>word<span class="text-syn-u">)</span> <span class="text-syn-o">||</span> <span class="text-syn-n">0</span><span class="text-syn-u">;</span></span><span class="block leading-(--pre-line) whitespace-pre">  wordFreq<span class="text-syn-u">.</span><span class="text-syn-f">set</span><span class="text-syn-u">(</span>word<span class="text-syn-u">,</span> count <span class="text-syn-o">+</span> <span class="text-syn-n">1</span><span class="text-syn-u">);</span></span><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-u">}</span></span></code></pre><div class="pointer-events-none absolute inset-0 flex items-start justify-end p-3"><button type="button" class="pointer-events-auto sticky top-3 inline-flex size-7 cursor-pointer items-center justify-center rounded-md border-0 bg-surface p-0 text-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-line hover:text-fg active:scale-90" aria-label="Copy to clipboard" data-code-copy><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true" data-copy-idle><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="hidden size-3.5" aria-hidden="true" data-copy-done><path d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"/></svg></button></div></div>
+<p class="mt-0 mb-6">This runs in O(n) time. You traverse the entire file exactly once. Build the hash map. Done.</p>
+<p class="mt-0 mb-6">But can you make it faster? Can you parallelize it?</p>
+<h3 id="approach-2-threads" class="mt-8 text-lg leading-tight tracking-tight">Approach 2: Threads</h3><p class="mt-0 mb-6">You can easily parallelize this code. Each thread handles a chunk of the file.</p>
+<div class="relative mt-0 mb-6" data-code-block><pre tabindex="0" class="m-0 overflow-x-auto rounded-lg border border-line bg-surface p-5 whitespace-normal [--pre-line:1lh]"><code class="language-typescript block w-max min-w-full rounded-sm [font:0.84em/1.65_var(--font-mono)] [tab-size:2]"><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-k">async</span> <span class="text-syn-k">function</span> <span class="text-syn-f">processChunk</span><span class="text-syn-u">(</span>start<span class="text-syn-o">:</span> <span class="text-syn-t">number</span><span class="text-syn-u">,</span> end<span class="text-syn-o">:</span> <span class="text-syn-t">number</span><span class="text-syn-u">)</span><span class="text-syn-o">:</span> <span class="text-syn-t">Promise</span><span class="text-syn-u">&lt;</span><span class="text-syn-t">Map</span><span class="text-syn-u">&lt;</span><span class="text-syn-t">string</span><span class="text-syn-u">,</span> <span class="text-syn-t">number</span><span class="text-syn-u">&gt;&gt;</span> <span class="text-syn-u">{</span></span><span class="block leading-(--pre-line) whitespace-pre">  <span class="text-syn-k">const</span> localFreq<span class="text-syn-o">:</span> <span class="text-syn-t">Map</span><span class="text-syn-u">&lt;</span><span class="text-syn-t">string</span><span class="text-syn-u">,</span> <span class="text-syn-t">number</span><span class="text-syn-u">&gt;</span> <span class="text-syn-o">=</span> <span class="text-syn-o">new</span> <span class="text-syn-f">Map</span><span class="text-syn-u">();</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre">  <span class="text-syn-k">for</span> <span class="text-syn-u">(</span><span class="text-syn-k">let</span> i <span class="text-syn-o">=</span> start<span class="text-syn-u">;</span> i <span class="text-syn-o">&lt;</span> end<span class="text-syn-u">;</span> i<span class="text-syn-o">++</span><span class="text-syn-u">)</span> <span class="text-syn-u">{</span></span><span class="block leading-(--pre-line) whitespace-pre">    <span class="text-syn-k">const</span> word <span class="text-syn-o">=</span> <span class="text-syn-f">getWordAt</span><span class="text-syn-u">(</span>i<span class="text-syn-u">);</span></span><span class="block leading-(--pre-line) whitespace-pre">    <span class="text-syn-k">const</span> count <span class="text-syn-o">=</span> localFreq<span class="text-syn-u">.</span><span class="text-syn-f">get</span><span class="text-syn-u">(</span>word<span class="text-syn-u">)</span> <span class="text-syn-o">||</span> <span class="text-syn-n">0</span><span class="text-syn-u">;</span></span><span class="block leading-(--pre-line) whitespace-pre">    localFreq<span class="text-syn-u">.</span><span class="text-syn-f">set</span><span class="text-syn-u">(</span>word<span class="text-syn-u">,</span> count <span class="text-syn-o">+</span> <span class="text-syn-n">1</span><span class="text-syn-u">);</span></span><span class="block leading-(--pre-line) whitespace-pre">  <span class="text-syn-u">}</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre">  <span class="text-syn-k">return</span> localFreq<span class="text-syn-u">;</span></span><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-u">}</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-k">const</span> chunkSize <span class="text-syn-o">=</span> fileSize <span class="text-syn-o">/</span> threadCount<span class="text-syn-u">;</span></span><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-k">const</span> results <span class="text-syn-o">=</span> <span class="text-syn-k">await</span> <span class="text-syn-t">Promise</span><span class="text-syn-u">.</span><span class="text-syn-f">all</span><span class="text-syn-u">(</span></span><span class="block leading-(--pre-line) whitespace-pre">  threads<span class="text-syn-u">.</span><span class="text-syn-f">map</span><span class="text-syn-u">((</span>_<span class="text-syn-u">,</span> i<span class="text-syn-u">)</span> <span class="text-syn-k">=&gt;</span> <span class="text-syn-f">processChunk</span><span class="text-syn-u">(</span>i <span class="text-syn-o">*</span> chunkSize<span class="text-syn-u">,</span> <span class="text-syn-u">(</span>i <span class="text-syn-o">+</span> <span class="text-syn-n">1</span><span class="text-syn-u">)</span> <span class="text-syn-o">*</span> chunkSize<span class="text-syn-u">)),</span></span><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-u">);</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-k">const</span> finalFreq <span class="text-syn-o">=</span> <span class="text-syn-f">mergeResults</span><span class="text-syn-u">(</span>results<span class="text-syn-u">);</span></span></code></pre><div class="pointer-events-none absolute inset-0 flex items-start justify-end p-3"><button type="button" class="pointer-events-auto sticky top-3 inline-flex size-7 cursor-pointer items-center justify-center rounded-md border-0 bg-surface p-0 text-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-line hover:text-fg active:scale-90" aria-label="Copy to clipboard" data-code-copy><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true" data-copy-idle><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="hidden size-3.5" aria-hidden="true" data-copy-done><path d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"/></svg></button></div></div>
+<p class="mt-0 mb-6">If you have 10 threads, each handles 100 GB. You get roughly 10x speed benefit.</p>
+<p class="mt-0 mb-6">But what if data is 100 TB? Something that doesn&#39;t fit on one machine?</p>
+<p class="mt-0 mb-6">Or what if the computation itself is slow, and you only have 2 CPUs? What will 100 threads do on 2 CPUs? Nothing useful.</p>
+<p class="mt-0 mb-6">But if you have 10 machines, each with 2 threads, you get 20 threads actually working in parallel. Much faster.</p>
+<p class="mt-0 mb-6">This is distributed computing.</p>
+<h3 id="approach-3-distributed-computing" class="mt-8 text-lg leading-tight tracking-tight">Approach 3: Distributed Computing</h3><p class="mt-0 mb-6"><a href="/assets/content/blogs/big-data-tools/distributed-computing.webp" class="block" data-media-zoom data-width="1520" data-height="950"><img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/blogs/big-data-tools/distributed-computing.webp" alt="A 1 TB file is split into four parts, a server counts the words in each, and a coordinator adds them up" width="1520" height="950" loading="lazy" /></a></p>
+<p class="mt-0 mb-6">The idea:</p>
+<ol class="mt-0 mb-6">
+<li>Split the file into partitions (say 10 partitions of 100 GB each)</li>
+<li>Distribute partitions across multiple servers</li>
+<li>Each server computes word frequency independently</li>
+<li>Send results to one coordinator machine</li>
+<li>Coordinator merges results</li>
+<li>Return final result</li>
+</ol>
+<div class="relative mt-0 mb-6" data-code-block><pre tabindex="0" class="m-0 overflow-x-auto rounded-lg border border-line bg-surface p-5 whitespace-normal [--pre-line:1lh]"><code class="language-typescript block w-max min-w-full rounded-sm [font:0.84em/1.65_var(--font-mono)] [tab-size:2]"><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-k">interface</span> <span class="text-syn-t">Partition</span> <span class="text-syn-u">{</span></span><span class="block leading-(--pre-line) whitespace-pre">  id<span class="text-syn-o">:</span> <span class="text-syn-t">number</span><span class="text-syn-u">;</span></span><span class="block leading-(--pre-line) whitespace-pre">  data<span class="text-syn-o">:</span> <span class="text-syn-t">Buffer</span><span class="text-syn-u">;</span></span><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-u">}</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-k">interface</span> <span class="text-syn-t">WorkerResult</span> <span class="text-syn-u">{</span></span><span class="block leading-(--pre-line) whitespace-pre">  workerId<span class="text-syn-o">:</span> <span class="text-syn-t">string</span><span class="text-syn-u">;</span></span><span class="block leading-(--pre-line) whitespace-pre">  frequencies<span class="text-syn-o">:</span> <span class="text-syn-t">Map</span><span class="text-syn-u">&lt;</span><span class="text-syn-t">string</span><span class="text-syn-u">,</span> <span class="text-syn-t">number</span><span class="text-syn-u">&gt;;</span></span><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-u">}</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-k">function</span> <span class="text-syn-f">distributeWork</span><span class="text-syn-u">(</span>partitions<span class="text-syn-o">:</span> <span class="text-syn-t">Partition</span><span class="text-syn-u">[],</span> workers<span class="text-syn-o">:</span> <span class="text-syn-t">Worker</span><span class="text-syn-u">[])</span><span class="text-syn-o">:</span> <span class="text-syn-t">void</span> <span class="text-syn-u">{</span></span><span class="block leading-(--pre-line) whitespace-pre">  partitions<span class="text-syn-u">.</span><span class="text-syn-f">forEach</span><span class="text-syn-u">((</span>partition<span class="text-syn-u">,</span> i<span class="text-syn-u">)</span> <span class="text-syn-k">=&gt;</span> <span class="text-syn-u">{</span></span><span class="block leading-(--pre-line) whitespace-pre">    <span class="text-syn-k">const</span> worker <span class="text-syn-o">=</span> workers<span class="text-syn-u">[</span>i <span class="text-syn-o">%</span> workers<span class="text-syn-u">.</span>length<span class="text-syn-u">];</span></span><span class="block leading-(--pre-line) whitespace-pre">    worker<span class="text-syn-u">.</span><span class="text-syn-f">process</span><span class="text-syn-u">(</span>partition<span class="text-syn-u">);</span></span><span class="block leading-(--pre-line) whitespace-pre">  <span class="text-syn-u">});</span></span><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-u">}</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-k">function</span> <span class="text-syn-f">mergeResults</span><span class="text-syn-u">(</span>results<span class="text-syn-o">:</span> <span class="text-syn-t">WorkerResult</span><span class="text-syn-u">[])</span><span class="text-syn-o">:</span> <span class="text-syn-t">Map</span><span class="text-syn-u">&lt;</span><span class="text-syn-t">string</span><span class="text-syn-u">,</span> <span class="text-syn-t">number</span><span class="text-syn-u">&gt;</span> <span class="text-syn-u">{</span></span><span class="block leading-(--pre-line) whitespace-pre">  <span class="text-syn-k">const</span> final<span class="text-syn-o">:</span> <span class="text-syn-t">Map</span><span class="text-syn-u">&lt;</span><span class="text-syn-t">string</span><span class="text-syn-u">,</span> <span class="text-syn-t">number</span><span class="text-syn-u">&gt;</span> <span class="text-syn-o">=</span> <span class="text-syn-o">new</span> <span class="text-syn-f">Map</span><span class="text-syn-u">();</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre">  <span class="text-syn-k">for</span> <span class="text-syn-u">(</span><span class="text-syn-k">const</span> result <span class="text-syn-o">of</span> results<span class="text-syn-u">)</span> <span class="text-syn-u">{</span></span><span class="block leading-(--pre-line) whitespace-pre">    <span class="text-syn-k">for</span> <span class="text-syn-u">(</span><span class="text-syn-k">const</span> <span class="text-syn-u">[</span>word<span class="text-syn-u">,</span> count<span class="text-syn-u">]</span> <span class="text-syn-o">of</span> result<span class="text-syn-u">.</span><span class="text-syn-p">frequencies</span><span class="text-syn-u">)</span> <span class="text-syn-u">{</span></span><span class="block leading-(--pre-line) whitespace-pre">      <span class="text-syn-k">const</span> existing <span class="text-syn-o">=</span> final<span class="text-syn-u">.</span><span class="text-syn-f">get</span><span class="text-syn-u">(</span>word<span class="text-syn-u">)</span> <span class="text-syn-o">||</span> <span class="text-syn-n">0</span><span class="text-syn-u">;</span></span><span class="block leading-(--pre-line) whitespace-pre">      final<span class="text-syn-u">.</span><span class="text-syn-f">set</span><span class="text-syn-u">(</span>word<span class="text-syn-u">,</span> existing <span class="text-syn-o">+</span> count<span class="text-syn-u">);</span></span><span class="block leading-(--pre-line) whitespace-pre">    <span class="text-syn-u">}</span></span><span class="block leading-(--pre-line) whitespace-pre">  <span class="text-syn-u">}</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre">  <span class="text-syn-k">return</span> final<span class="text-syn-u">;</span></span><span class="block leading-(--pre-line) whitespace-pre"><span class="text-syn-u">}</span></span></code></pre><div class="pointer-events-none absolute inset-0 flex items-start justify-end p-3"><button type="button" class="pointer-events-auto sticky top-3 inline-flex size-7 cursor-pointer items-center justify-center rounded-md border-0 bg-surface p-0 text-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-line hover:text-fg active:scale-90" aria-label="Copy to clipboard" data-code-copy><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true" data-copy-idle><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="hidden size-3.5" aria-hidden="true" data-copy-done><path d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"/></svg></button></div></div>
+<h2 id="the-coordinator-pattern" class="mt-12 text-xl font-semibold leading-tight tracking-tight">The Coordinator Pattern</h2><p class="mt-0 mb-6"><a href="/assets/content/blogs/big-data-tools/coordinator-pattern.webp" class="block" data-media-zoom data-width="1520" data-height="950"><img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/blogs/big-data-tools/coordinator-pattern.webp" alt="You send a job to a coordinator, which splits it across three workers and returns the merged result" width="1520" height="950" loading="lazy" /></a></p>
+<p class="mt-0 mb-6">The flow looks like this:</p>
+<ol class="mt-0 mb-6">
+<li>You submit a job to the <strong>coordinator</strong></li>
+<li>Coordinator splits the file into partitions</li>
+<li>Coordinator assigns partitions to <strong>workers</strong></li>
+<li>Workers process their chunks</li>
+<li>Workers send results back to coordinator</li>
+<li>Coordinator merges everything</li>
+<li>Coordinator returns the final result</li>
+</ol>
+<p class="mt-0 mb-6">The coordinator orchestrates the entire execution across multiple machines, gathers results, and sends them back to you.</p>
+<h2 id="why-we-need-big-data-tools" class="mt-12 text-xl font-semibold leading-tight tracking-tight">Why We Need Big Data Tools</h2><p class="mt-0 mb-6">Now think about what can go wrong:</p>
+<table tabindex="0" class="mt-0 mb-6 block overflow-x-auto border-collapse text-md wrap-normal">
+<thead>
+<tr>
+<th scope="col" class="border-b border-line px-3.5 py-2.5 text-left">Challenge</th>
+<th scope="col" class="border-b border-line px-3.5 py-2.5 text-left">Question</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left"><strong>Failures</strong></td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">What if a worker crashes while processing its 100 GB partition?</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left"><strong>Recovery</strong></td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Who takes care of re-processing the failed chunk?</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left"><strong>Completion</strong></td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">What if a worker partially computed but never sent a response?</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left"><strong>Scaling</strong></td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">What if we need to add more workers?</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left"><strong>Error Handling</strong></td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Who reports what went wrong and where?</td>
+</tr>
+</tbody></table>
+<p class="mt-0 mb-6">Someone has to take ownership. The coordinator does.</p>
+<p class="mt-0 mb-6">But do we have to write this coordinator every time? Can&#39;t a good open-source tool handle this once and for all?</p>
+<p class="mt-0 mb-6"><strong>This is exactly what big data tools do.</strong></p>
+<p class="mt-0 mb-6"><a href="/assets/content/blogs/big-data-tools/tools-value.webp" class="block" data-media-zoom data-width="1520" data-height="950"><img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/blogs/big-data-tools/tools-value.webp" alt="You write the business logic; the tool handles splitting, failures, retries, scaling, logging, and cleanup" width="1520" height="950" loading="lazy" /></a></p>
+<p class="mt-0 mb-6">You write the business logic. The tool handles:</p>
+<ul class="mt-0 mb-6">
+<li>Distribution across machines</li>
+<li>Failure detection and recovery</li>
+<li>Ensuring completion</li>
+<li>Scaling up and down</li>
+<li>Error reporting and logging</li>
+<li>Data transformation</li>
+<li>Cleanup after job completion</li>
+</ul>
+<p class="mt-0 mb-6">When the job is complete, the tool cleans up temporary files, prepares for the next job. You don&#39;t worry about any of it.</p>
+<h2 id="apache-spark" class="mt-12 text-xl font-semibold leading-tight tracking-tight">Apache Spark</h2><p class="mt-0 mb-6"><a href="/assets/content/blogs/big-data-tools/spark-architecture.webp" class="block" data-media-zoom data-width="1520" data-height="950"><img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/blogs/big-data-tools/spark-architecture.webp" alt="A Spark master runs three workers; when worker 2 dies, its part of the data moves to worker 1" width="1520" height="950" loading="lazy" /></a></p>
+<p class="mt-0 mb-6">Spark is the most popular big data processing tool. It does large-scale data processing on commodity hardware.</p>
+<p class="mt-0 mb-6">One Spark node is the <strong>master</strong>. Everyone else is a <strong>worker</strong>. They do what you ask them to do.</p>
+<p class="mt-0 mb-6">Spark handles:</p>
+<ul class="mt-0 mb-6">
+<li>Distribution of work</li>
+<li>Completion guarantees</li>
+<li>Fault tolerance (if a worker goes down, reassign its chunk to another worker)</li>
+</ul>
+<h3 id="example-data-warehouse-etl" class="mt-8 text-lg leading-tight tracking-tight">Example: Data Warehouse ETL</h3><p class="mt-0 mb-6">Say you want to combine data from:</p>
+<ul class="mt-0 mb-6">
+<li>Users database (MySQL)</li>
+<li>Orders database (PostgreSQL)</li>
+<li>Payments database (MongoDB)</li>
+<li>Logistics database (something else)</li>
+</ul>
+<p class="mt-0 mb-6">And put everything into a data warehouse like Amazon Redshift.</p>
+<p class="mt-0 mb-6">One machine reading from all these databases, merging, transforming, and writing? Very slow.</p>
+<p class="mt-0 mb-6">Doing it in a distributed way? Fast.</p>
+<p class="mt-0 mb-6">Spark has connectors for almost all popular databases. You don&#39;t have to know the dialect of each database. You use simple DataFrames:</p>
+<div class="relative mt-0 mb-6" data-code-block><pre tabindex="0" class="m-0 overflow-x-auto rounded-lg border border-line bg-surface p-5 whitespace-normal [--pre-line:1lh]"><code class="language-python block w-max min-w-full rounded-sm [font:0.84em/1.65_var(--font-mono)] [tab-size:2]"><span class="block leading-(--pre-line) whitespace-pre">users_df <span class="text-syn-o">=</span> spark<span class="text-syn-u">.</span>read<span class="text-syn-u">.</span>format<span class="text-syn-u">(</span><span class="text-syn-s">&quot;jdbc&quot;</span><span class="text-syn-u">).</span>option<span class="text-syn-u">(</span><span class="text-syn-s">&quot;url&quot;</span><span class="text-syn-u">,</span> mysql_url<span class="text-syn-u">).</span>load<span class="text-syn-u">()</span></span><span class="block leading-(--pre-line) whitespace-pre">orders_df <span class="text-syn-o">=</span> spark<span class="text-syn-u">.</span>read<span class="text-syn-u">.</span>format<span class="text-syn-u">(</span><span class="text-syn-s">&quot;jdbc&quot;</span><span class="text-syn-u">).</span>option<span class="text-syn-u">(</span><span class="text-syn-s">&quot;url&quot;</span><span class="text-syn-u">,</span> postgres_url<span class="text-syn-u">).</span>load<span class="text-syn-u">()</span></span><span class="block leading-(--pre-line) whitespace-pre">payments_df <span class="text-syn-o">=</span> spark<span class="text-syn-u">.</span>read<span class="text-syn-u">.</span>format<span class="text-syn-u">(</span><span class="text-syn-s">&quot;mongodb&quot;</span><span class="text-syn-u">).</span>load<span class="text-syn-u">()</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre">combined <span class="text-syn-o">=</span> users_df<span class="text-syn-u">.</span>join<span class="text-syn-u">(</span>orders_df<span class="text-syn-u">,</span> <span class="text-syn-s">&quot;user_id&quot;</span><span class="text-syn-u">).</span>join<span class="text-syn-u">(</span>payments_df<span class="text-syn-u">,</span> <span class="text-syn-s">&quot;order_id&quot;</span><span class="text-syn-u">)</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre">combined<span class="text-syn-u">.</span>write<span class="text-syn-u">.</span>format<span class="text-syn-u">(</span><span class="text-syn-s">&quot;jdbc&quot;</span><span class="text-syn-u">).</span>option<span class="text-syn-u">(</span><span class="text-syn-s">&quot;url&quot;</span><span class="text-syn-u">,</span> redshift_url<span class="text-syn-u">).</span>save<span class="text-syn-u">()</span></span></code></pre><div class="pointer-events-none absolute inset-0 flex items-start justify-end p-3"><button type="button" class="pointer-events-auto sticky top-3 inline-flex size-7 cursor-pointer items-center justify-center rounded-md border-0 bg-surface p-0 text-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-line hover:text-fg active:scale-90" aria-label="Copy to clipboard" data-code-copy><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true" data-copy-idle><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="hidden size-3.5" aria-hidden="true" data-copy-done><path d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"/></svg></button></div></div>
+<p class="mt-0 mb-6">Spark ensures no row or document is missed. That&#39;s its job.</p>
+<h3 id="example-event-enrichment" class="mt-8 text-lg leading-tight tracking-tight">Example: Event Enrichment</h3><p class="mt-0 mb-6">You&#39;re getting user events into Kafka. A blog is published. You want to enrich those events with:</p>
+<ul class="mt-0 mb-6">
+<li>Who published the blog?</li>
+<li>Is this a paid user?</li>
+</ul>
+<p class="mt-0 mb-6">Then send enriched events to Elasticsearch for visualization.</p>
+<p class="mt-0 mb-6">One machine making two database calls per event, enriching, and writing? Not scalable.</p>
+<p class="mt-0 mb-6">Multiple machines reading from Kafka, making calls, enriching, writing to Elasticsearch? That scales.</p>
+<div class="relative mt-0 mb-6" data-code-block><pre tabindex="0" class="m-0 overflow-x-auto rounded-lg border border-line bg-surface p-5 whitespace-normal [--pre-line:1lh]"><code class="language-python block w-max min-w-full rounded-sm [font:0.84em/1.65_var(--font-mono)] [tab-size:2]"><span class="block leading-(--pre-line) whitespace-pre">events <span class="text-syn-o">=</span> spark<span class="text-syn-u">.</span>readStream<span class="text-syn-u">.</span>format<span class="text-syn-u">(</span><span class="text-syn-s">&quot;kafka&quot;</span><span class="text-syn-u">).</span>load<span class="text-syn-u">()</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre">enriched <span class="text-syn-o">=</span> events<span class="text-syn-u">.</span>join<span class="text-syn-u">(</span>users_df<span class="text-syn-u">,</span> <span class="text-syn-s">&quot;user_id&quot;</span><span class="text-syn-u">)</span></span><span class="block leading-(--pre-line) whitespace-pre">enriched <span class="text-syn-o">=</span> enriched<span class="text-syn-u">.</span>withColumn<span class="text-syn-u">(</span><span class="text-syn-s">&quot;is_paid&quot;</span><span class="text-syn-u">,</span> users_df<span class="text-syn-u">[</span><span class="text-syn-s">&quot;subscription&quot;</span><span class="text-syn-u">]</span> <span class="text-syn-o">==</span> <span class="text-syn-s">&quot;paid&quot;</span><span class="text-syn-u">)</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre">enriched<span class="text-syn-u">.</span>writeStream<span class="text-syn-u">.</span>format<span class="text-syn-u">(</span><span class="text-syn-s">&quot;elasticsearch&quot;</span><span class="text-syn-u">).</span>start<span class="text-syn-u">()</span></span></code></pre><div class="pointer-events-none absolute inset-0 flex items-start justify-end p-3"><button type="button" class="pointer-events-auto sticky top-3 inline-flex size-7 cursor-pointer items-center justify-center rounded-md border-0 bg-surface p-0 text-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-line hover:text-fg active:scale-90" aria-label="Copy to clipboard" data-code-copy><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true" data-copy-idle><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="hidden size-3.5" aria-hidden="true" data-copy-done><path d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"/></svg></button></div></div>
+<p class="mt-0 mb-6">Big data processing isn&#39;t just about aggregations. It&#39;s about any computation you want to do in a distributed fashion.</p>
+<h2 id="other-big-data-tools" class="mt-12 text-xl font-semibold leading-tight tracking-tight">Other Big Data Tools</h2><p class="mt-0 mb-6">Spark is the most famous, but there are many others:</p>
+<table tabindex="0" class="mt-0 mb-6 block overflow-x-auto border-collapse text-md wrap-normal">
+<thead>
+<tr>
+<th scope="col" class="border-b border-line px-3.5 py-2.5 text-left">Tool</th>
+<th scope="col" class="border-b border-line px-3.5 py-2.5 text-left">Use Case</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Apache Spark</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">General-purpose batch/stream</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Apache Flink</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Stream processing</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Apache Kafka</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Event streaming</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Apache Airflow</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Workflow orchestration</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Airbyte</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Data integration</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Apache Hadoop</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Distributed storage + compute</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">HDFS</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Distributed file system</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">MapReduce</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Batch processing (legacy)</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Apache Pinot</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Real-time analytics</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Apache NiFi</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Data flow automation</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">DuckDB</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">In-process analytics</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Apache Presto</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Distributed SQL queries</td>
+</tr>
+</tbody></table>
+<p class="mt-0 mb-6">Each tool solves a specific niche. Spark is the essential one. Everything else is optional but useful depending on your use case.</p>
+<h2 id="the-core-concept" class="mt-12 text-xl font-semibold leading-tight tracking-tight">The Core Concept</h2><p class="mt-0 mb-6">No matter which tool you use, the concept remains the same:</p>
+<ol class="mt-0 mb-6">
+<li><strong>One node can&#39;t do it</strong> → distribute the work</li>
+<li><strong>Who handles distribution?</strong> → the tool</li>
+<li><strong>Who handles completion?</strong> → the tool</li>
+<li><strong>Who handles failures?</strong> → the tool</li>
+<li><strong>Who handles recovery?</strong> → the tool</li>
+<li><strong>What do you do?</strong> → write business logic</li>
+</ol>
+<p class="mt-0 mb-6">The tool takes care of all the mundane things. People implemented it once, open-sourced it, and everyone uses it.</p>
+<h2 id="practice" class="mt-12 text-xl font-semibold leading-tight tracking-tight">Practice</h2><p class="mt-0 mb-6">To understand Spark:</p>
+<ol class="mt-0 mb-6">
+<li class="[&>p]:mb-2"><p class="mt-0 mb-6"><strong>Set up Spark locally</strong></p>
+</li>
+<li class="[&>p]:mb-2"><p class="mt-0 mb-6"><strong>Process sample data</strong>: Take a sales dataset and write Spark jobs to generate insights</p>
+</li>
+</ol>
+<div class="relative mt-0 mb-6" data-code-block><pre tabindex="0" class="m-0 overflow-x-auto rounded-lg border border-line bg-surface p-5 whitespace-normal [--pre-line:1lh]"><code class="language-python block w-max min-w-full rounded-sm [font:0.84em/1.65_var(--font-mono)] [tab-size:2]"><span class="block leading-(--pre-line) whitespace-pre">sales_df <span class="text-syn-o">=</span> spark<span class="text-syn-u">.</span>read<span class="text-syn-u">.</span>csv<span class="text-syn-u">(</span><span class="text-syn-s">&quot;sales.csv&quot;</span><span class="text-syn-u">,</span> header<span class="text-syn-o">=</span><span class="text-syn-k">True</span><span class="text-syn-u">)</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre">sales_df<span class="text-syn-u">.</span>groupBy<span class="text-syn-u">(</span><span class="text-syn-s">&quot;product&quot;</span><span class="text-syn-u">).</span>agg<span class="text-syn-u">({</span><span class="text-syn-s">&quot;amount&quot;</span><span class="text-syn-u">:</span> <span class="text-syn-s">&quot;sum&quot;</span><span class="text-syn-u">}).</span>show<span class="text-syn-u">()</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre">sales_df<span class="text-syn-u">.</span>groupBy<span class="text-syn-u">(</span><span class="text-syn-s">&quot;region&quot;</span><span class="text-syn-u">).</span>count<span class="text-syn-u">().</span>show<span class="text-syn-u">()</span></span></code></pre><div class="pointer-events-none absolute inset-0 flex items-start justify-end p-3"><button type="button" class="pointer-events-auto sticky top-3 inline-flex size-7 cursor-pointer items-center justify-center rounded-md border-0 bg-surface p-0 text-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-line hover:text-fg active:scale-90" aria-label="Copy to clipboard" data-code-copy><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true" data-copy-idle><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="hidden size-3.5" aria-hidden="true" data-copy-done><path d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"/></svg></button></div></div>
+<ol class="mt-0 mb-6" start="3">
+<li><strong>Learn Spark Streaming</strong>: Connect Spark with Kafka. Process events as they arrive</li>
+</ol>
+<div class="relative mt-0 mb-6" data-code-block><pre tabindex="0" class="m-0 overflow-x-auto rounded-lg border border-line bg-surface p-5 whitespace-normal [--pre-line:1lh]"><code class="language-python block w-max min-w-full rounded-sm [font:0.84em/1.65_var(--font-mono)] [tab-size:2]"><span class="block leading-(--pre-line) whitespace-pre">events <span class="text-syn-o">=</span> spark<span class="text-syn-u">.</span>readStream<span class="text-syn-u">.</span>format<span class="text-syn-u">(</span><span class="text-syn-s">&quot;kafka&quot;</span><span class="text-syn-u">)</span> <span class="text-syn-u">\</span></span><span class="block leading-(--pre-line) whitespace-pre">    <span class="text-syn-u">.</span>option<span class="text-syn-u">(</span><span class="text-syn-s">&quot;kafka.bootstrap.servers&quot;</span><span class="text-syn-u">,</span> <span class="text-syn-s">&quot;localhost:9092&quot;</span><span class="text-syn-u">)</span> <span class="text-syn-u">\</span></span><span class="block leading-(--pre-line) whitespace-pre">    <span class="text-syn-u">.</span>option<span class="text-syn-u">(</span><span class="text-syn-s">&quot;subscribe&quot;</span><span class="text-syn-u">,</span> <span class="text-syn-s">&quot;blog_published&quot;</span><span class="text-syn-u">)</span> <span class="text-syn-u">\</span></span><span class="block leading-(--pre-line) whitespace-pre">    <span class="text-syn-u">.</span>load<span class="text-syn-u">()</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre">enriched <span class="text-syn-o">=</span> events<span class="text-syn-u">.</span>join<span class="text-syn-u">(</span>users_df<span class="text-syn-u">,</span> <span class="text-syn-s">&quot;user_id&quot;</span><span class="text-syn-u">)</span></span><span class="block leading-(--pre-line) whitespace-pre"><br /></span><span class="block leading-(--pre-line) whitespace-pre">query <span class="text-syn-o">=</span> enriched<span class="text-syn-u">.</span>writeStream <span class="text-syn-u">\</span></span><span class="block leading-(--pre-line) whitespace-pre">    <span class="text-syn-u">.</span>format<span class="text-syn-u">(</span><span class="text-syn-s">&quot;json&quot;</span><span class="text-syn-u">)</span> <span class="text-syn-u">\</span></span><span class="block leading-(--pre-line) whitespace-pre">    <span class="text-syn-u">.</span>option<span class="text-syn-u">(</span><span class="text-syn-s">&quot;path&quot;</span><span class="text-syn-u">,</span> <span class="text-syn-s">&quot;/output/enriched&quot;</span><span class="text-syn-u">)</span> <span class="text-syn-u">\</span></span><span class="block leading-(--pre-line) whitespace-pre">    <span class="text-syn-u">.</span>start<span class="text-syn-u">()</span></span></code></pre><div class="pointer-events-none absolute inset-0 flex items-start justify-end p-3"><button type="button" class="pointer-events-auto sticky top-3 inline-flex size-7 cursor-pointer items-center justify-center rounded-md border-0 bg-surface p-0 text-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-line hover:text-fg active:scale-90" aria-label="Copy to clipboard" data-code-copy><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true" data-copy-idle><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l133.5 0c4.2 0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3L400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-197.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5 0 325.5 0L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-48 0 0 16c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l16 0 0-48-16 0z"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="hidden size-3.5" aria-hidden="true" data-copy-done><path d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"/></svg></button></div></div>
+<p class="mt-0 mb-6">For each event, enrich it with user details and flush to disk.</p>
+<p class="mt-0 mb-6">You don&#39;t need multiple machines to learn. Do it on your local machine to build understanding.</p>
+<h2 id="key-takeaways" class="mt-12 text-xl font-semibold leading-tight tracking-tight">Key Takeaways</h2><ol class="mt-0 mb-6">
+<li class="[&>p]:mb-2"><p class="mt-0 mb-6"><strong>Big data = divide and conquer</strong>: When one machine isn&#39;t enough</p>
+</li>
+<li class="[&>p]:mb-2"><p class="mt-0 mb-6"><strong>Commodity hardware</strong>: Regular machines, not specialized expensive ones</p>
+</li>
+<li class="[&>p]:mb-2"><p class="mt-0 mb-6"><strong>Coordinator pattern</strong>: One node coordinates, others execute</p>
+</li>
+<li class="[&>p]:mb-2"><p class="mt-0 mb-6"><strong>Tools handle the hard stuff</strong>: Distribution, failures, recovery, completion, cleanup</p>
+</li>
+<li class="[&>p]:mb-2"><p class="mt-0 mb-6"><strong>You focus on business logic</strong>: The tool does everything else</p>
+</li>
+<li class="[&>p]:mb-2"><p class="mt-0 mb-6"><strong>Start with Spark</strong>: It&#39;s the most essential big data tool. Spark Streaming for real-time processing</p>
+</li>
+</ol>
+<h2 id="conclusion" class="mt-12 text-xl font-semibold leading-tight tracking-tight">Conclusion</h2><p class="mt-0 mb-6">Big data processing exists because one machine can&#39;t handle everything. You distribute the work across multiple machines. But managing that distribution, handling failures, ensuring completion, that&#39;s complex.</p>
+<p class="mt-0 mb-6">Big data tools solve this. You write business logic. The tool handles distribution, failures, recovery, and cleanup.</p>
+<table tabindex="0" class="mt-0 mb-6 block overflow-x-auto border-collapse text-md wrap-normal">
+<thead>
+<tr>
+<th scope="col" class="border-b border-line px-3.5 py-2.5 text-left">Without Big Data Tools</th>
+<th scope="col" class="border-b border-line px-3.5 py-2.5 text-left">With Big Data Tools</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Write coordinator from scratch</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Coordinator built-in</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Handle failures manually</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Automatic failure recovery</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Ensure completion yourself</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Guaranteed completion</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Clean up temporary files manually</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Automatic cleanup</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Write connectors for each DB</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Connectors for all major databases</td>
+</tr>
+<tr>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Reinvent the wheel every time</td>
+<td class="border-b border-line px-3.5 py-2.5 text-left">Focus only on business logic</td>
+</tr>
+</tbody></table>
+<p class="mt-0 mb-6">Start with Apache Spark. Learn DataFrames. Learn Spark Streaming. That foundation will serve you well across the entire big data ecosystem.</p>
+</article>
+        <nav class="steps" aria-label="More posts">
+          <a class="previous" href="/system-design/bloom-filters" rel="prev"><span>Older</span><strong>Bloom Filters</strong></a>
+          <a class="next" href="/system-design/rate-limiting" rel="next"><span>Newer</span><strong>Rate Limiting</strong></a>
+
+        </nav></div>
+    </main>
+    <footer class="foot" id="end">
+      <nav aria-label="Work">
+        <p>Work</p>
+        <a href="https://pulkit.page/projects">Projects</a><a href="https://pulkit.page/claude-directory">Claude directory</a><a href="https://pulkit.page/tools">Tools</a><a href="https://pulkit.page/designs">Old versions</a>
+      </nav><nav aria-label="Me">
+        <p>Me</p>
+        <a href="https://pulkit.page/about">About</a><a href="https://pulkit.page/exp">Experience</a><a href="https://pulkit.page/ai">How I use AI</a><a href="https://pulkit.page/events">Events</a><a href="https://pulkit.page/gears">Tools I use</a>
+      </nav><nav aria-label="Say hello">
+        <p>Say hello</p>
+        <a href="https://pulkit.page/work-with-me">Work with me</a><a href="https://pulkit.page/contact">Contact</a><a href="https://pulkit.page/guestbook">Guestbook</a><a href="https://pulkit.page/resume">Résumé</a>
+      </nav><nav aria-label="Elsewhere">
+        <p>Elsewhere</p>
+        <a href="https://x.com/puulkit" target="_blank" rel="noopener">X</a><a href="https://github.com/pulkitxm" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/pulkitxm" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </footer>
+  </body>
+</html>
