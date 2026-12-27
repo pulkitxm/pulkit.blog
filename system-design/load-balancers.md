@@ -2,7 +2,7 @@
 
 > Learn how load balancers enable horizontal scalability by distributing traffic across multiple servers. Understand load balancing algorithms, request flow, and key advantages for building resilient systems.
 
-- URL: https://pulkit.blog/system-design/load-balancers/
+- URL: https://pulkit.blog/system-design/load-balancers
 - Published: January 11, 2026
 - Tags: System Design, Load Balancing, Scalability, Networking, Infrastructure
 - Part of: [System Design](https://pulkit.blog/system-design.md)
@@ -26,7 +26,7 @@ This is exactly what load balancers solve. They're the infrastructure that makes
 
 ## What is a Load Balancer?
 
-![Load balancer sits between clients and backend servers, distributing traffic](https://pulkit.blog/assets/content/blogs/load-balancers/overview.webp)
+![Three clients connect to a load balancer, which passes their requests to three servers](https://pulkit.blog/assets/content/blogs/load-balancers/overview.webp)
 
 A load balancer is infrastructure that sits between your clients and your backend servers. It's the only point of contact for any client trying to reach your application.
 
@@ -36,7 +36,7 @@ This is messy. Load balancers solve this by providing a single, stable endpoint.
 
 ### The Single Point of Contact
 
-![Clients connect to load balancer's static IP or DNS name](https://pulkit.blog/assets/content/blogs/load-balancers/single-point-of-contact.webp)
+![Clients use one address, api.pulkitxm.com, that stays the same while the servers behind it change](https://pulkit.blog/assets/content/blogs/load-balancers/single-point-of-contact.webp)
 
 Every load balancer has either:
 
@@ -71,7 +71,7 @@ The load balancer hides the distributed nature of your system, making it appear 
 
 ## How Load Balancers Work
 
-![Request flow through a load balancer](https://pulkit.blog/assets/content/blogs/load-balancers/request-flow.webp)
+![GET /login goes from the client to the load balancer to server 2, and the response comes back the same way](https://pulkit.blog/assets/content/blogs/load-balancers/request-flow.webp)
 
 Let's trace through a typical request:
 
@@ -123,9 +123,7 @@ When I draw a user icon in these diagrams, it doesn't just mean human users. It 
 
 In a microservices architecture, services talk to each other through load balancers:
 
-```text
-Order Service → Payment Service Load Balancer → Payment Service Servers
-```
+![The order service calls the payments load balancer, which passes requests to three payment servers](https://pulkit.blog/assets/content/blogs/load-balancers/between-services.webp)
 
 The order service doesn't need to know which payment service server to connect to. It talks to the load balancer, and the load balancer routes the request appropriately.
 
@@ -139,19 +137,9 @@ Different algorithms optimize for different scenarios. Let's look at the most co
 
 ### Round Robin
 
-![Round robin distributes requests sequentially across servers](https://pulkit.blog/assets/content/blogs/load-balancers/round-robin.webp)
+![Round robin gives requests 1, 4, 7 to server 1, 2, 5, 8 to server 2, and 3, 6, 9 to server 3](https://pulkit.blog/assets/content/blogs/load-balancers/round-robin.webp)
 
-The simplest algorithm. Requests are distributed in order:
-
-```text
-Request 1 → Server 1
-Request 2 → Server 2
-Request 3 → Server 3
-Request 4 → Server 1
-Request 5 → Server 2
-Request 6 → Server 3
-...
-```
+The simplest algorithm. Requests are distributed in order.
 
 Each server gets an equal share of requests. If you have three servers, each handles roughly 33% of the traffic.
 
@@ -169,7 +157,7 @@ This is the default algorithm for most load balancers, and it works well for the
 
 ### Weighted Round Robin
 
-![Weighted round robin distributes requests based on server capacity](https://pulkit.blog/assets/content/blogs/load-balancers/weighted-round-robin.webp)
+![The 8 GB server with weight 2 gets twice as many requests as each 4 GB server with weight 1](https://pulkit.blog/assets/content/blogs/load-balancers/weighted-round-robin.webp)
 
 What if your servers aren't identical? Maybe you have:
 
@@ -189,19 +177,7 @@ Server 2: weight = 2
 Server 3: weight = 1
 ```
 
-Now requests are distributed in a 1:2:1 ratio:
-
-```text
-Request 1 → Server 1
-Request 2 → Server 2
-Request 3 → Server 2
-Request 4 → Server 3
-Request 5 → Server 1
-Request 6 → Server 2
-Request 7 → Server 2
-Request 8 → Server 3
-...
-```
+Now requests are distributed in a 1:2:1 ratio.
 
 Server 2 gets twice as many requests because it has twice the capacity.
 
@@ -223,19 +199,13 @@ const servers = [
 
 ### Least Connections
 
-![Least connections picks the server with fewest active connections](https://pulkit.blog/assets/content/blogs/load-balancers/least-connections.webp)
+![With 5, 2, and 8 open connections, the next request goes to server 2](https://pulkit.blog/assets/content/blogs/load-balancers/least-connections.webp)
 
 Every time a load balancer forwards a request to a backend server, it creates a connection. When the server responds, the connection closes.
 
 The number of active connections to a server indicates how busy it is. A server with 10 active connections is busier than one with 2 active connections.
 
-Least connections algorithm picks the server with the fewest active connections:
-
-```text
-Server 1: 5 connections
-Server 2: 2 connections  ← Pick this one
-Server 3: 8 connections
-```
+Least connections algorithm picks the server with the fewest active connections.
 
 **When to use it:**
 
@@ -255,7 +225,7 @@ When response times vary significantly, you want to send new requests to servers
 
 ### Hash-Based Routing
 
-![Hash-based routing ensures requests from the same user go to the same server](https://pulkit.blog/assets/content/blogs/load-balancers/hash-based.webp)
+![The user ID is hashed modulo 3, so user 123 always lands on server 2](https://pulkit.blog/assets/content/blogs/load-balancers/hash-based.webp)
 
 Sometimes you need **stickiness**: requests from the same user should always go to the same server.
 
@@ -271,14 +241,7 @@ function getServer(userId: string): Server {
 
 Because hash functions are deterministic, the same input always produces the same output. This means:
 
-```text
-User 123 → hash(123) % 3 = 1 → Server 2
-User 456 → hash(456) % 3 = 0 → Server 1
-User 789 → hash(789) % 3 = 2 → Server 3
-
-// Later...
-User 123 → hash(123) % 3 = 1 → Server 2 (same server!)
-```
+![User 123 hashes to 1 and goes to server 2, user 456 to server 1, and user 789 to server 3, the same every time](https://pulkit.blog/assets/content/blogs/load-balancers/hash-examples.webp)
 
 **When to use it:**
 
@@ -300,7 +263,7 @@ Hash-based routing gives you stickiness but sacrifices even distribution. If one
 
 ### Scalability
 
-![Adding servers behind a load balancer scales capacity](https://pulkit.blog/assets/content/blogs/load-balancers/scalability.webp)
+![At 150 requests a second, one server that handles 100 drops 50, while two servers handle 200](https://pulkit.blog/assets/content/blogs/load-balancers/scalability.webp)
 
 This is the big one. Load balancers enable horizontal scalability.
 
@@ -339,7 +302,7 @@ This is why load balancers are essential for horizontal scalability. They let yo
 
 ### Availability
 
-![Load balancer routes around failed servers](https://pulkit.blog/assets/content/blogs/load-balancers/availability.webp)
+![Server 2 has crashed, so the load balancer sends requests only to servers 1 and 3](https://pulkit.blog/assets/content/blogs/load-balancers/availability.webp)
 
 Even if one server crashes, your system stays up.
 
@@ -351,14 +314,7 @@ Server 2: Crashed
 Server 3: Running
 ```
 
-The load balancer detects that Server 2 isn't responding (via health checks) and stops sending requests to it:
-
-```text
-Request 1 → Server 1
-Request 2 → Server 3
-Request 3 → Server 1
-Request 4 → Server 3
-```
+The load balancer detects that Server 2 isn't responding (via health checks) and stops sending requests to it.
 
 Server 2 is down, but your users don't notice. The load balancer seamlessly routes traffic to healthy servers.
 
@@ -450,11 +406,7 @@ You need intelligent routing based on request content.
 
 **Example:**
 
-```text
-/api/users/*    → User Service
-/api/orders/*   → Order Service
-/api/products/* → Product Service
-```
+![/api/users goes to the users service, /api/orders to orders, and /api/products to products](https://pulkit.blog/assets/content/blogs/load-balancers/path-routing.webp)
 
 A Layer 7 load balancer can route requests to different backend services based on the URL path.
 

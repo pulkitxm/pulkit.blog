@@ -2,7 +2,7 @@
 
 > Learn how to build an intelligent chatbot using Retrieval-Augmented Generation (RAG) with Qdrant vector database, OpenAI embeddings, and Next.js. A complete guide to creating context-aware AI assistants.
 
-- URL: https://pulkit.blog/rag-chatbot-with-qdrant/
+- URL: https://pulkit.blog/rag-chatbot-with-qdrant
 - Published: December 11, 2025
 - Tags: RAG, Qdrant, AI, Chatbot, OpenAI, Vector Database
 

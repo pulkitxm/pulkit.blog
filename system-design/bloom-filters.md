@@ -2,7 +2,7 @@
 
 > Learn how Bloom filters work: a probabilistic data structure that tells you with 100% certainty when something doesn't exist. Understand hash functions, bit arrays, false positives, and real-world use cases like recommendation engines and web crawlers.
 
-- URL: https://pulkit.blog/system-design/bloom-filters/
+- URL: https://pulkit.blog/system-design/bloom-filters
 - Published: January 24, 2026
 - Tags: System Design, Data Structures, Bloom Filters, Probabilistic, Redis
 - Part of: [System Design](https://pulkit.blog/system-design.md)
@@ -75,10 +75,7 @@ The name comes from Burton Howard Bloom, who invented it in 1970.
 
 Let's walk through a simple example. Say we have an 8-bit Bloom filter:
 
-```text
-Index:  0   1   2   3   4   5   6   7
-Bits:  [0] [0] [0] [0] [0] [0] [0] [0]
-```
+![A Bloom filter of eight bits, all 0](https://pulkit.blog/assets/content/blogs/bloom-filters/empty.webp)
 
 We want to store the existence of words: "apple", "ball", and "cat".
 
@@ -89,12 +86,7 @@ We want to store the existence of words: "apple", "ball", and "cat".
 3. Let's say we get 2
 4. Set bit at index 2 to 1
 
-```text
-Index:  0   1   2   3   4   5   6   7
-Bits:  [0] [0] [1] [0] [0] [0] [0] [0]
-                ↑
-              apple
-```
+![Adding apple sets bit 2 to 1](https://pulkit.blog/assets/content/blogs/bloom-filters/add-apple.webp)
 
 **Adding "ball":**
 
@@ -102,12 +94,7 @@ Bits:  [0] [0] [1] [0] [0] [0] [0] [0]
 2. Let's say we get 6
 3. Set bit at index 6 to 1
 
-```text
-Index:  0   1   2   3   4   5   6   7
-Bits:  [0] [0] [1] [0] [0] [0] [1] [0]
-                ↑               ↑
-              apple            ball
-```
+![Adding ball sets bit 6; bit 2 is still set for apple](https://pulkit.blog/assets/content/blogs/bloom-filters/add-ball.webp)
 
 **Adding "cat":**
 
@@ -115,12 +102,7 @@ Bits:  [0] [0] [1] [0] [0] [0] [1] [0]
 2. Let's say we get 2 (same as apple!)
 3. Set bit at index 2 to 1 (already 1, no change)
 
-```text
-Index:  0   1   2   3   4   5   6   7
-Bits:  [0] [0] [1] [0] [0] [0] [1] [0]
-                ↑               ↑
-             apple/cat         ball
-```
+![Cat also lands on bit 2, which apple already set](https://pulkit.blog/assets/content/blogs/bloom-filters/add-cat.webp)
 
 Notice that "apple" and "cat" hash to the same index. This is called a **collision**, and it's expected. We're compressing arbitrary data into a tiny bit array.
 
@@ -135,12 +117,7 @@ Now let's check if some words exist:
 3. Check bit at index 5 → it's 0
 4. **Definitely NOT present**
 
-```text
-Index:  0   1   2   3   4   5   6   7
-Bits:  [0] [0] [1] [0] [0] [0] [1] [0]
-                            ↑
-                    dog → 0 = NOT PRESENT ✓
-```
+![Dog lands on bit 5, which is 0, so it is definitely not here](https://pulkit.blog/assets/content/blogs/bloom-filters/check-dog.webp)
 
 The Bloom filter says no. We can be 100% certain that "dog" was never added.
 
@@ -151,12 +128,7 @@ The Bloom filter says no. We can be 100% certain that "dog" was never added.
 3. Check bit at index 6 → it's 1
 4. **Might be present** (false positive!)
 
-```text
-Index:  0   1   2   3   4   5   6   7
-Bits:  [0] [0] [1] [0] [0] [0] [1] [0]
-                                ↑
-                  elephant → 1 = MAYBE PRESENT?
-```
+![Elephant lands on bit 6, which ball set, so it is maybe here](https://pulkit.blog/assets/content/blogs/bloom-filters/check-elephant.webp)
 
 We never added "elephant". But it hashes to the same index as "ball". The Bloom filter incorrectly says it might be present. This is a **false positive**.
 
@@ -193,11 +165,7 @@ This is because **Bloom filters don't store the actual keys**. They only store e
 
 As you add more keys to a Bloom filter, more bits get set to 1. Eventually, most bits are 1. At that point, almost any query returns "might be present."
 
-```text
-Empty:     [0][0][0][0][0][0][0][0]  → Low false positive rate
-Some keys: [0][1][1][0][1][0][1][0]  → Medium false positive rate
-Many keys: [1][1][1][1][1][1][1][1]  → Everything says "present"!
-```
+![An empty filter gives no false positives, some keys give some, and a full filter always says maybe](https://pulkit.blog/assets/content/blogs/bloom-filters/filling-up.webp)
 
 The false positive rate increases as:
 
@@ -275,12 +243,7 @@ You cannot delete from a standard Bloom filter.
 
 Why? Because bits are shared. If "apple" and "cat" both hash to index 2, you can't unset that bit when removing "apple" it would incorrectly indicate "cat" isn't present.
 
-```text
-Before: [0][0][1][0][0][0][1][0]  → apple and cat both at index 2
-
-If we "remove" apple by unsetting bit 2:
-After:  [0][0][0][0][0][0][1][0]  → Now "cat" appears not present!
-```
+![Apple and cat share bit 2, so clearing it to remove apple loses cat too](https://pulkit.blog/assets/content/blogs/bloom-filters/shared-bit.webp)
 
 This is why Bloom filters work best for append-only use cases:
 
@@ -401,18 +364,7 @@ Redis handles the optimal sizing internally.
 
 Track what users have seen. Only recommend content they definitely haven't consumed.
 
-```text
-User requests feed
-    ↓
-Generate candidate posts
-    ↓
-For each candidate:
-    Check Bloom filter → "Definitely not seen?"
-        Yes → Include in feed
-        No  → Skip (might have seen)
-    ↓
-Return filtered feed
-```
+![Candidate posts go through the filter: posts not seen are shown, and posts maybe seen are skipped](https://pulkit.blog/assets/content/blogs/bloom-filters/feed.webp)
 
 Medium uses Bloom filters for article recommendations. For every article you read, it's added to your Bloom filter. The recommendation engine only suggests articles that pass the "definitely not read" check.
 

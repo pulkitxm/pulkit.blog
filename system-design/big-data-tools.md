@@ -2,7 +2,7 @@
 
 > Learn why big data processing exists, how distributed computing works, and why tools like Apache Spark handle the heavy lifting so you can focus on business logic.
 
-- URL: https://pulkit.blog/system-design/big-data-tools/
+- URL: https://pulkit.blog/system-design/big-data-tools
 - Published: January 24, 2026
 - Tags: System Design, Big Data, Distributed Systems, Apache Spark, Data Engineering
 - Part of: [System Design](https://pulkit.blog/system-design.md)
@@ -95,7 +95,7 @@ This is distributed computing.
 
 ### Approach 3: Distributed Computing
 
-![Distributed computing splits data into partitions across multiple servers](https://pulkit.blog/assets/content/blogs/big-data-tools/distributed-computing.webp)
+![A 1 TB file is split into four parts, a server counts the words in each, and a coordinator adds them up](https://pulkit.blog/assets/content/blogs/big-data-tools/distributed-computing.webp)
 
 The idea:
 
@@ -140,7 +140,7 @@ function mergeResults(results: WorkerResult[]): Map<string, number> {
 
 ## The Coordinator Pattern
 
-![User submits job to coordinator which distributes work to workers](https://pulkit.blog/assets/content/blogs/big-data-tools/coordinator-pattern.webp)
+![You send a job to a coordinator, which splits it across three workers and returns the merged result](https://pulkit.blog/assets/content/blogs/big-data-tools/coordinator-pattern.webp)
 
 The flow looks like this:
 
@@ -172,7 +172,7 @@ But do we have to write this coordinator every time? Can't a good open-source to
 
 **This is exactly what big data tools do.**
 
-![Big data tools handle distribution, failures, recovery so you focus on business logic](https://pulkit.blog/assets/content/blogs/big-data-tools/tools-value.webp)
+![You write the business logic; the tool handles splitting, failures, retries, scaling, logging, and cleanup](https://pulkit.blog/assets/content/blogs/big-data-tools/tools-value.webp)
 
 You write the business logic. The tool handles:
 
@@ -188,7 +188,7 @@ When the job is complete, the tool cleans up temporary files, prepares for the n
 
 ## Apache Spark
 
-![Spark master node coordinates worker nodes for distributed processing](https://pulkit.blog/assets/content/blogs/big-data-tools/spark-architecture.webp)
+![A Spark master runs three workers; when worker 2 dies, its part of the data moves to worker 1](https://pulkit.blog/assets/content/blogs/big-data-tools/spark-architecture.webp)
 
 Spark is the most popular big data processing tool. It does large-scale data processing on commodity hardware.
 

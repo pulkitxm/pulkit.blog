@@ -2,7 +2,7 @@
 
 > Coolify self-hosting guide to deploy Postgres, Redis, and a Next.js app on one server, an open-source Vercel alternative you fully control.
 
-- URL: https://pulkit.blog/deploying-on-coolify/
+- URL: https://pulkit.blog/deploying-on-coolify
 - Published: July 26, 2025
 - Tags: Coolify, Redis, PostgreSQL, Next.js, Self-Hosting, Deployment, Docker, DevOps
 

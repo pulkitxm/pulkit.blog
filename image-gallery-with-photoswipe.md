@@ -2,7 +2,7 @@
 
 > Build a React image gallery with PhotoSwipe and react-photoswipe-gallery to add animated, responsive image zoom to your app
 
-- URL: https://pulkit.blog/image-gallery-with-photoswipe/
+- URL: https://pulkit.blog/image-gallery-with-photoswipe
 - Published: August 12, 2024
 - Tags: React, PhotoSwipe, react-photoswipe-gallery, Image Gallery, UI Components, Frontend
 

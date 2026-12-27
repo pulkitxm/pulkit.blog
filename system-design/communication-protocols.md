@@ -2,7 +2,7 @@
 
 > Understand how clients and servers communicate over the network. TCP fundamentals, HTTP, WebSockets, Server-Sent Events, and API paradigms like REST, GraphQL, gRPC, and tRPC.
 
-- URL: https://pulkit.blog/system-design/communication-protocols/
+- URL: https://pulkit.blog/system-design/communication-protocols
 - Published: January 23, 2026
 - Tags: System Design, Networking, HTTP, WebSockets, REST, GraphQL, gRPC
 - Part of: [System Design](https://pulkit.blog/system-design.md)
@@ -28,14 +28,7 @@ But how do they actually communicate? What format do they use? What happens at t
 
 The client-server model is straightforward. One machine (client) sends requests. Another machine (server) processes them and sends responses.
 
-```text
-Client                          Server
-  │                                │
-  │──── "Give me profile #123" ───→│
-  │                                │ (looks up profile)
-  │←─── "Here's profile #123" ─────│
-  │                                │
-```
+![The client asks for profile 123, and the server sends it back](https://pulkit.blog/assets/content/blogs/communication-protocols/client-server.webp)
 
 The client could be anything: a mobile app, a web browser, a CLI tool, another server. The server could be your API, a database, a file storage service. The model is universal.
 
@@ -57,7 +50,7 @@ UDP is faster but unreliable. Good for video streaming where a dropped frame doe
 
 Before any data flows, TCP requires a handshake to establish the connection.
 
-![TCP 3-way handshake showing SYN, SYN-ACK, ACK packet exchange](https://pulkit.blog/assets/content/blogs/communication-protocols/tcp-3-way-handshake.webp)
+![TCP handshake: the client sends SYN, the server answers SYN-ACK, the client sends ACK, and data can flow](https://pulkit.blog/assets/content/blogs/communication-protocols/tcp-3-way-handshake.webp)
 
 Three packets cross the network before you can send a single byte of actual data. If your client is in India and your server is in the US, each packet takes \~150ms. That's 450ms just to establish the connection.
 
@@ -67,7 +60,7 @@ This is expensive. But TCP requires it for reliability.
 
 When the job is done and either party wants to close the connection:
 
-![TCP 2-way teardown showing FIN and ACK packet exchange](https://pulkit.blog/assets/content/blogs/communication-protocols/tcp-2-way-teardown.webp)
+![TCP teardown: the client sends FIN, the server answers ACK, and the connection is closed](https://pulkit.blog/assets/content/blogs/communication-protocols/tcp-2-way-teardown.webp)
 
 Two more packets. More latency.
 
@@ -86,7 +79,7 @@ This matters. If you establish a TCP connection and neither party closes it, tha
 
 TCP handles moving bytes. But what bytes should you send? In what format? This is where protocols come in.
 
-![Protocol layers showing how HTTP sits on top of TCP](https://pulkit.blog/assets/content/blogs/communication-protocols/protocol-layer-stack.webp)
+![An HTTP request is wrapped by TCP, and that is wrapped by IP](https://pulkit.blog/assets/content/blogs/communication-protocols/protocol-layer-stack.webp)
 
 A protocol is an agreed-upon format. Like human languages: if I speak Hindi and you speak Japanese, we can't communicate. We need a common language.
 
@@ -149,7 +142,7 @@ In HTTP 1.1, communication is strictly request-response:
 4. Server sends HTTP response
 5. Connection typically terminates
 
-![HTTP 1.1 flow showing request-response cycle with overhead](https://pulkit.blog/assets/content/blogs/communication-protocols/http-1-1-flow.webp)
+![Each HTTP request costs five extra packets: three for the handshake and two for the teardown](https://pulkit.blog/assets/content/blogs/communication-protocols/http-1-1-flow.webp)
 
 ### The Connection Problem
 
@@ -164,7 +157,7 @@ For a page that loads 50 resources (HTML, CSS, JS, images), that's 50 separate T
 
 ### Keep-Alive
 
-![Connection keep-alive reduces overhead by reusing TCP connections](https://pulkit.blog/assets/content/blogs/communication-protocols/connection-keep-alive.webp)
+![Three requests without keep-alive pay for three connections; with keep-alive they pay for one](https://pulkit.blog/assets/content/blogs/communication-protocols/connection-keep-alive.webp)
 
 The `Connection: keep-alive` header tells the server: "Don't close this connection. I'll reuse it."
 
@@ -175,20 +168,6 @@ Connection: keep-alive
 ```
 
 If the server supports this (most modern servers do), the connection stays open. Subsequent requests reuse the same TCP connection.
-
-```text
-Without keep-alive:
-  Request 1: [handshake] [request] [response] [teardown]
-  Request 2: [handshake] [request] [response] [teardown]
-  Request 3: [handshake] [request] [response] [teardown]
-
-With keep-alive:
-  [handshake]
-  Request 1: [request] [response]
-  Request 2: [request] [response]
-  Request 3: [request] [response]
-  [teardown]
-```
 
 Massive reduction in overhead. This is why connection pooling exists in HTTP clients.
 
@@ -244,7 +223,7 @@ After the upgrade, both parties can send messages at any time. No request-respon
 
 ### Why WebSockets Are Fast
 
-![HTTP vs WebSocket connection overhead comparison](https://pulkit.blog/assets/content/blogs/communication-protocols/https-vs-ws.webp)
+![HTTP connects again before every piece of data; a WebSocket connects once and keeps sending data](https://pulkit.blog/assets/content/blogs/communication-protocols/https-vs-ws.webp)
 
 With WebSockets, you pay the connection cost once. Every subsequent message is pure data transfer. For real-time applications, this is transformative.
 
@@ -258,7 +237,7 @@ WebSockets aren't always the answer. They add complexity:
 
 Use WebSockets when you need:
 
-![Real-time use cases for WebSockets](https://pulkit.blog/assets/content/blogs/communication-protocols/real-time-use-case.webp)
+![Real-time uses for WebSockets: chat, stock prices, games, and shared editing](https://pulkit.blog/assets/content/blogs/communication-protocols/real-time-use-case.webp)
 
 | Use Case              | Why WebSockets                        |
 | --------------------- | ------------------------------------- |
@@ -314,7 +293,7 @@ Server-Sent Events (SSE) is a simpler alternative. It's unidirectional: server p
 
 SSE uses a long-lived HTTP connection. The server keeps the connection open and sends events as they occur.
 
-![SSE flow showing server pushing events to client over HTTP](https://pulkit.blog/assets/content/blogs/communication-protocols/sse-flow.webp)
+![The client sends GET /events and the server keeps the connection open, pushing a new price each time](https://pulkit.blog/assets/content/blogs/communication-protocols/sse-flow.webp)
 
 The connection stays open. Server sends data whenever it wants. Client receives it instantly.
 

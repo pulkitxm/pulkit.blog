@@ -2,7 +2,7 @@
 
 > Discover why some animations feel natural while others feel off. Explore the brain's wiring for movement, the uncanny valley of UI, and when animation becomes harmful.
 
-- URL: https://pulkit.blog/design-engineering/psychology-of-motion/
+- URL: https://pulkit.blog/design-engineering/psychology-of-motion
 - Published: January 25, 2026
 - Tags: Animation, UX, Psychology
 - Part of: [Design Engineering](https://pulkit.blog/design-engineering.md)
@@ -36,7 +36,7 @@ Animation isn't decoration. It's a language. Every movement communicates somethi
 
 **Spatial relationships**: When a modal slides in from the right, your brain understands it came from "somewhere" to the right. When you dismiss it, it should go back there. This creates a mental model of space in your interface.
 
-**Interactive demo: Spatial relationship.** [Try it on the page](https://pulkit.blog/design-engineering/psychology-of-motion/).
+**Interactive demo: Spatial relationship.** [Try it on the page](https://pulkit.blog/design-engineering/psychology-of-motion).
 
 `App.tsx`
 
@@ -94,7 +94,7 @@ export function SpatialRelationshipDemo() {
 
 **Continuity**: When an item in a list expands into a detail view, the animation shows that they're the same thing. Without it, users have to work harder to understand the relationship.
 
-**Interactive demo: List expansion.** [Try it on the page](https://pulkit.blog/design-engineering/psychology-of-motion/).
+**Interactive demo: List expansion.** [Try it on the page](https://pulkit.blog/design-engineering/psychology-of-motion).
 
 `list-expansion.tsx`
 
@@ -179,7 +179,7 @@ Think of it this way:
 
 Try hovering over the buttons below to feel the difference between each zone. Pay attention to how each one moves, or doesn't move:
 
-**Interactive demo: Uncanny valley.** [Try it on the page](https://pulkit.blog/design-engineering/psychology-of-motion/).
+**Interactive demo: Uncanny valley.** [Try it on the page](https://pulkit.blog/design-engineering/psychology-of-motion).
 
 `uncanny-valley-demo.tsx`
 
@@ -251,18 +251,11 @@ export function UncannyValleyDemo() {
 
 This is the classic example. A linear animation moves at a constant speed from start to end:
 
-```text
-Linear motion:  [============================] Constant speed
-Speed:           ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-```
+![Linear motion: evenly spaced marks, the same distance in every frame](https://pulkit.blog/assets/content/blogs/psychology-of-motion/linear.webp)
 
 This *never* happens in the real world. When you lift something, you don't accelerate instantly to full speed. When you put it down, you don't stop instantly. Real motion looks like this:
 
-```text
-Ease-out motion: [════════════════════     ] Accelerates, then decelerates
-Speed:            ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▘▘▘▘▘
-                 Fast at start, slowing down
-```
+![Ease-out motion: wide gaps at the start that shrink until it stops](https://pulkit.blog/assets/content/blogs/psychology-of-motion/ease-out.webp)
 
 Your brain evolved to understand the second pattern. When it sees the first pattern, it doesn't consciously think "that's linear." It just feels robotic and off.
 
@@ -313,7 +306,7 @@ Digital objects should behave the same way:
 }
 ```
 
-**Interactive demo: Physics comparison.** [Try it on the page](https://pulkit.blog/design-engineering/psychology-of-motion/).
+**Interactive demo: Physics comparison.** [Try it on the page](https://pulkit.blog/design-engineering/psychology-of-motion).
 
 `physics-comparison-demo.tsx`
 

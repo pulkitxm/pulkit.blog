@@ -2,7 +2,7 @@
 
 > Learn how to simplify Python dependency management using Poetry with easy installation, project setup, and a FastAPI server example
 
-- URL: https://pulkit.blog/python-poetry-guide/
+- URL: https://pulkit.blog/python-poetry-guide
 - Published: July 13, 2024
 - Tags: Poetry, Python, FastAPI, Package Management, Backend
 

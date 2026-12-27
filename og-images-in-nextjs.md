@@ -2,7 +2,7 @@
 
 > Learn how to enhance your Next.js app with dynamic Open Graph images to boost social media visibility and engagement
 
-- URL: https://pulkit.blog/og-images-in-nextjs/
+- URL: https://pulkit.blog/og-images-in-nextjs
 - Published: November 15, 2024
 - Tags: Open Graph, Next.js, SEO, Meta Tags, Social Media, Web Development
 
@@ -181,7 +181,7 @@ export default function RootLayout({
         <title>Pulkit - Developer</title>
         <link
           rel="icon"
-          href="/icon?<generated>"
+          href="https://pulkit.page/icon?<generated>"
           type="image/<generated>"
           sizes="<generated>"
         />

@@ -2,7 +2,7 @@
 
 > Master easing curves to make your animations feel natural. Learn why linear is almost always wrong, how cubic-bezier works, and which easing to use for different interactions.
 
-- URL: https://pulkit.blog/design-engineering/easing-curves-that-feel-natural/
+- URL: https://pulkit.blog/design-engineering/easing-curves-that-feel-natural
 - Published: January 27, 2026
 - Tags: CSS, Cubic Bezier, Motion Design, UI Animation, Framer Motion
 - Part of: [Design Engineering](https://pulkit.blog/design-engineering.md)
@@ -31,7 +31,7 @@ Watch a ball rolling across a table. It doesn't move at constant speed. Friction
 
 Linear motion (constant speed from start to finish) exists only in physics problems without friction. In the real world, everything accelerates and decelerates.
 
-**Interactive demo: Ball drop.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural/).
+**Interactive demo: Ball drop.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural).
 
 Your brain has spent your entire life learning how objects move. When something on screen violates those expectations, it registers as wrong. Not consciously. You just feel it.
 
@@ -58,7 +58,7 @@ The element starts fast and slows down as it reaches its destination.
 }
 ```
 
-**Interactive demo: Easing curve.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural/).
+**Interactive demo: Easing curve.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural).
 
 **Use for**: Almost everything that appears or moves into position. Modals opening, dropdowns appearing, elements sliding into view.
 
@@ -80,7 +80,7 @@ The element starts fast and slows down as it reaches its destination.
 
 This tiny detail makes the difference between "I clicked" and "the button responded to me."
 
-**Interactive demo: Button press.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural/).
+**Interactive demo: Button press.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural).
 
 ### Ease In
 
@@ -92,7 +92,7 @@ The element starts slow and speeds up.
 }
 ```
 
-**Interactive demo: Easing curve.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural/).
+**Interactive demo: Easing curve.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural).
 
 **Use for**: Elements leaving the screen. Modals closing, items being dismissed.
 
@@ -112,7 +112,7 @@ Slow start, fast middle, slow end.
 }
 ```
 
-**Interactive demo: Easing curve.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural/).
+**Interactive demo: Easing curve.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural).
 
 **Use for**: Elements that are already visible and need to transform. A progress bar growing, a card expanding into a detail view, a sidebar resizing. Also good for looping animations where there's no clear entry or exit.
 
@@ -132,7 +132,7 @@ CSS's default. Similar to ease-in-out but asymmetrical: it starts faster and end
 }
 ```
 
-**Interactive demo: Easing curve.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural/).
+**Interactive demo: Easing curve.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural).
 
 This is what you get if you don't specify anything. But don't dismiss it as a generic default.
 
@@ -165,7 +165,7 @@ x1, y1 = first control point
 x2, y2 = second control point
 ```
 
-**Interactive demo: Cubic bezier playground.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural/).
+**Interactive demo: Cubic bezier playground.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural).
 
 **X values** (0 to 1): Position in time. 0 is the start, 1 is the end.
 
@@ -193,7 +193,7 @@ This is more aggressive than standard ease-out. The element reaches near its fin
 
 The y2 value (1.56) exceeds 1, so the element overshoots its target before settling back. Creates a playful, bouncy feel.
 
-**Interactive demo: Easing personalities.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural/).
+**Interactive demo: Easing personalities.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural).
 
 **Undershoot first** (pull back before moving):
 
@@ -302,11 +302,11 @@ For a "hold to delete" button, you want the progress to fill linearly. Why? Beca
 }
 ```
 
-**Interactive demo: Hold to delete.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural/).
+**Interactive demo: Hold to delete.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural).
 
 A marquee scrolling text is another case. Constant speed feels correct because the text is moving through a window, not arriving at a destination. Easing would make it feel like the text is "trying to get somewhere" rather than flowing.
 
-**Interactive demo: Marquee.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural/).
+**Interactive demo: Marquee.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural).
 
 And sometimes dramatic easing is wrong:
 
@@ -351,7 +351,7 @@ Many open-source libraries ship with carefully tuned curves. Vaul (the drawer co
 
 Not everyone experiences motion the same way. For some users, animations can cause discomfort, nausea, or seizures. The `prefers-reduced-motion` media query lets you respect user preferences.
 
-**Interactive demo: Reduced motion.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural/).
+**Interactive demo: Reduced motion.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural).
 
 ### The Media Query
 
@@ -462,7 +462,7 @@ Always test your site with reduced motion enabled. What seems like a minor anima
 
 Here's a side-by-side comparison of all the standard easing curves. Each curve animates using its own easing function, so you can see how they feel in practice. Click on any legend item to toggle its visibility.
 
-**Interactive demo: Easing curve.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural/).
+**Interactive demo: Easing curve.** [Try it on the page](https://pulkit.blog/design-engineering/easing-curves-that-feel-natural).
 
 ## Conclusion
 

@@ -2,7 +2,7 @@
 
 > CSS transitions interpolate between UI states so changes feel intentional. Learn the four transition properties, why to avoid 'all', when transitions beat keyframes, and how to keep hover effects off touch devices.
 
-- URL: https://pulkit.blog/design-engineering/css-transitions/
+- URL: https://pulkit.blog/design-engineering/css-transitions
 - Published: February 27, 2026
 - Tags: CSS, Transitions, Easing, Motion Design, UI Animation
 - Part of: [Design Engineering](https://pulkit.blog/design-engineering.md)
@@ -38,7 +38,7 @@ That means: transition the `transform` property over `0.2s` with the `ease` timi
 
 When the value of `transform` changes (e.g. on hover from `scale(1)` to `scale(1.5)`), the browser interpolates between the two over 0.2s with ease.
 
-**Interactive demo: Transition basics.** [Try it on the page](https://pulkit.blog/design-engineering/css-transitions/).
+**Interactive demo: Transition basics.** [Try it on the page](https://pulkit.blog/design-engineering/css-transitions).
 
 Hover and unhover before the transition finishes and it smoothly reverses. That behavior is central to transitions and we will come back to it.
 
@@ -55,7 +55,7 @@ Listing the properties you transition keeps the effect predictable. If you use `
 
 Same duration and easing for multiple properties: set them once in the shorthand, then specify only the property names. That reduces repetition and keeps behavior consistent. I avoid the shorthand for delay; `transition-delay: 1s` is clearer than a fourth value in the shorthand.
 
-**Interactive demo: Transition property.** [Try it on the page](https://pulkit.blog/design-engineering/css-transitions/).
+**Interactive demo: Transition property.** [Try it on the page](https://pulkit.blog/design-engineering/css-transitions).
 
 The left box uses `all`, so both transform and background transition. The right box only transitions `transform`; the background change is instant. Being explicit avoids animating properties you do not care about and can prevent layout or paint surprises.
 
@@ -65,7 +65,7 @@ When you hover and then unhover mid-transition, the browser does not finish the 
 
 That is different from CSS keyframe animations. If a keyframe animation is applied on hover and you unhover, the animation is removed and the element snaps back to its base state; there is no smooth reversal from the current intermediate value. So for hover or other reversible state changes, transitions are usually the right tool.
 
-**Interactive demo: Interruptible transition.** [Try it on the page](https://pulkit.blog/design-engineering/css-transitions/).
+**Interactive demo: Interruptible transition.** [Try it on the page](https://pulkit.blog/design-engineering/css-transitions).
 
 Hover the left button and move the cursor away quickly: the circle smoothly reverses. The right side uses a keyframe; once started, it runs to the end. Interruptibility is why transitions fit so well for hover and focus.
 
@@ -75,7 +75,7 @@ Transitions are not only for hover. They work for elements entering or leaving t
 
 Consider a stack of toasts. When a new toast is added while the previous one is still animating in, the previous toast’s target position changes. With CSS transitions, the browser simply updates the target; the element smoothly moves to its new position. With a keyframe animation, the element would jump or behave oddly because the animation was defined for a fixed end state.
 
-**Interactive demo: Toast stack.** [Try it on the page](https://pulkit.blog/design-engineering/css-transitions/).
+**Interactive demo: Toast stack.** [Try it on the page](https://pulkit.blog/design-engineering/css-transitions).
 
 Add several toasts in quick succession. Each new toast shifts the positions of the ones below; with transitions on `transform`, those shifts are animated. That is why libraries like Sonner use transitions for toast stack layout: the “destination” can change mid-flight and the result still looks correct.
 
@@ -101,11 +101,11 @@ Most of the time you are transitioning a small set of properties: `transform`, `
 
 **Button hover:** color and background with the same duration and easing.
 
-**Interactive demo: Button hover.** [Try it on the page](https://pulkit.blog/design-engineering/css-transitions/).
+**Interactive demo: Button hover.** [Try it on the page](https://pulkit.blog/design-engineering/css-transitions).
 
 **Card reveal:** hide the description by default and reveal it on hover with `transform` and `opacity`. Use transform (e.g. `translateY`) so the animation stays on the compositor and does not trigger layout.
 
-**Interactive demo: Card reveal.** [Try it on the page](https://pulkit.blog/design-engineering/css-transitions/).
+**Interactive demo: Card reveal.** [Try it on the page](https://pulkit.blog/design-engineering/css-transitions).
 
 **Press feedback:** a short transition on `transform` with `scale(0.97)` or similar on `:active` gives immediate tactile feedback. Pair with `ease-out` so the press feels snappy. You already saw this pattern in the transforms post; it is one of the most common transition use cases.
 

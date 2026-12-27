@@ -2,7 +2,7 @@
 
 > Learn to create a personalized `npx` command to share your details with others efficiently. Follow my step-by-step guide on creating `npx devpulkit`
 
-- URL: https://pulkit.blog/creating-npx-command/
+- URL: https://pulkit.blog/creating-npx-command
 - Published: July 27, 2024
 - Tags: npm, npx, Node.js, CLI Tool, Backend
 

@@ -2,7 +2,7 @@
 
 > Build a React virtualized list from scratch with the simple scroll math that renders only visible rows to keep huge lists smooth.
 
-- URL: https://pulkit.blog/virtualized-list/
+- URL: https://pulkit.blog/virtualized-list
 - Published: January 4, 2026
 - Tags: React, Virtualized List, List Virtualization, Virtualization, Frontend, Performance, Web Development, DOM
 
@@ -60,7 +60,7 @@ The key inputs we need are:
 - Height of the scroll container
 - Current scroll position
 
-![Virtualized list example](https://pulkit.blog/assets/content/blogs/virtualized-list/example.webp)
+![Scrolling through 10,000 rows: only the rows on screen and one on each side are in the page](https://pulkit.blog/assets/content/blogs/virtualized-list/example.webp)
 
 ## The Math That Powers Virtualization
 

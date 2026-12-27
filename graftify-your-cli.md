@@ -2,7 +2,7 @@
 
 > How I gave AI agents my Rust CLI through Graftcode without writing an MCP server by hand, and what it took to make it work out of the box.
 
-- URL: https://pulkit.blog/graftify-your-cli/
+- URL: https://pulkit.blog/graftify-your-cli
 - Published: November 17, 2026
 - Tags: MCP, CLI, Graftcode, Agents
 

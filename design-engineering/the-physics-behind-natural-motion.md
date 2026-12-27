@@ -2,14 +2,14 @@
 
 > Move beyond duration-based animations. Learn how spring physics creates motion that responds, adapts, and feels genuinely natural. The secret behind iOS's fluid interactions.
 
-- URL: https://pulkit.blog/design-engineering/the-physics-behind-natural-motion/
+- URL: https://pulkit.blog/design-engineering/the-physics-behind-natural-motion
 - Published: January 28, 2026
 - Tags: Spring Physics, Framer Motion, Motion Design, UI Animation, React
 - Part of: [Design Engineering](https://pulkit.blog/design-engineering.md)
 
 Remember the Vercel conference badge? The 3D lanyard that swung when you dragged it, responding to your movements with satisfying weight and momentum? That wasn't just a cool demo. It was physics-based animation at its finest, rigid body simulation with damping, gravity, and joint constraints creating motion that feels genuinely real.
 
-**Interactive demo: Vercel badge.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion/).
+**Interactive demo: Vercel badge.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion).
 
 Based on [Vercel's interactive 3D event
 badge](https://vercel.com/blog/building-an-interactive-3d-event-badge-with-react-three-fiber)
@@ -39,7 +39,7 @@ Spring animations flip this around. They're defined by physical properties, how 
 
 ## Seeing the Difference
 
-**Interactive demo: Spring vs easing.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion/).
+**Interactive demo: Spring vs easing.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion).
 
 The bottom ball uses spring physics. Notice how it overshoots slightly and settles into position. The top ball moves with a fixed duration ease-out. Both technically "work," but one feels alive and the other feels calculated.
 
@@ -57,7 +57,7 @@ A spring animation simulates an object attached to a spring. Three properties co
 
 **Mass** is how heavy the object is. Heavier objects take longer to accelerate and decelerate. They have more inertia.
 
-**Interactive demo: Spring config playground.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion/).
+**Interactive demo: Spring config playground.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion).
 
 `spring-config.tsx`
 
@@ -112,7 +112,7 @@ With CSS, if you change an element's target position mid-animation, the element 
 
 With springs, the animation preserves velocity when re-targeted. If the object was moving right and you change its target to the left, it doesn't stop and restart. It curves naturally toward the new target, using its existing momentum.
 
-**Interactive demo: Interruptibility.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion/).
+**Interactive demo: Interruptibility.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion).
 
 `interruptible.tsx`
 
@@ -155,7 +155,7 @@ This matters for any UI where users can interact faster than your animations com
 
 [Emil Kowalski](https://x.com/emilkowalski), who created [Sonner](https://sonner.emilkowal.ski)(the toast library), made an interesting choice. He used CSS animations for enter transitions. The problem? If you trigger two toasts quickly, the first toast jumps to its new position because CSS animations can't be interrupted smoothly.
 
-**Interactive demo: Toast interrupt.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion/).
+**Interactive demo: Toast interrupt.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion).
 
 This is a trade-off. Sonner prioritizes bundle size over perfectly smooth interruptions. For most use cases, it's fine. But it illustrates why spring animations matter: they handle the edge cases that CSS can't.
 
@@ -176,7 +176,7 @@ It's inappropriate for:
 - **Data displays.** Tables updating shouldn't call attention to themselves
 - **Professional apps.** Banking, medical, enterprise software
 
-**Interactive demo: Bounce comparison.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion/).
+**Interactive demo: Bounce comparison.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion).
 
 The rule I follow: if the user physically interacted (drag, swipe, throw), bounce can make sense. If the system initiated the motion (show modal, display toast, load content), keep it smooth.
 
@@ -210,7 +210,7 @@ Apple solved this elegantly. Instead of stiffness and damping, you can define sp
 
 **Perceptual duration** is how long the animation *feels* like it takes. This is the duration parameter you actually set. Apple designed it to be predictable and stable, it doesn't shift around as you change other spring parameters. It's roughly how long until the animation is "mostly done," even if subtle settling continues after.
 
-**Interactive demo: Perceptual duration.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion/).
+**Interactive demo: Perceptual duration.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion).
 
 `perceptual-duration.tsx`
 
@@ -236,7 +236,7 @@ function PerceptualDuration() {
 
 This approach gives you the natural feel of spring physics while letting you think in familiar timing terms. A 300ms spring with no bounce behaves similarly to a 300ms ease-out, but handles interruptions better.
 
-**Interactive demo: Easing curve.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion/).
+**Interactive demo: Easing curve.** [Try it on the page](https://pulkit.blog/design-engineering/the-physics-behind-natural-motion).
 
 Notice how at `bounce: 0`, the spring curve closely matches `ease-out`. As you increase bounce, the curve overshoots past 100% before settling. The key difference isn't visible in the graph: the spring can be interrupted mid-animation and will preserve its velocity, while `ease-out` would restart from zero.
 

@@ -2,7 +2,7 @@
 
 > Learn how to create a typewriter effect in React with this step-by-step guide. Engage your audience with nostalgic charm
 
-- URL: https://pulkit.blog/typewriter-effect-in-react/
+- URL: https://pulkit.blog/typewriter-effect-in-react
 - Published: April 28, 2024
 - Tags: React, Typewriter Effect, React Hooks, UI Components, Frontend
 

@@ -2,7 +2,7 @@
 
 > Why taste is the skill that separates good interfaces from great ones. Learn how to develop your intuition for animation, study the work of others, and build the judgment that AI can't replace.
 
-- URL: https://pulkit.blog/design-engineering/training-your-eye-for-motion/
+- URL: https://pulkit.blog/design-engineering/training-your-eye-for-motion
 - Published: January 29, 2026
 - Tags: Animation, UX, Taste, Design Engineering
 - Part of: [Design Engineering](https://pulkit.blog/design-engineering.md)
@@ -17,7 +17,7 @@ This is taste. And it's becoming the most valuable skill you can have.
 
 Press both buttons below. Same duration. Same scale value. One uses spring easing with overshoot, the other uses linear timing. Completely different experience.
 
-**Interactive demo: Taste comparison.** [Try it on the page](https://pulkit.blog/design-engineering/training-your-eye-for-motion/).
+**Interactive demo: Taste comparison.** [Try it on the page](https://pulkit.blog/design-engineering/training-your-eye-for-motion).
 
 The difference isn't subjective. One feels alive, the other feels mechanical. Developing the ability to see this difference and know how to fix it is what this post is about.
 

@@ -2,7 +2,7 @@
 
 > Learn to deploy Node.js applications on EC2 using PM2 and NGINX for robust and scalable production environments. Step-by-step guide included
 
-- URL: https://pulkit.blog/nodejs-on-ec2/
+- URL: https://pulkit.blog/nodejs-on-ec2
 - Published: August 5, 2024
 - Tags: AWS, EC2, Node.js, PM2, NGINX, Deployment, DevOps
 

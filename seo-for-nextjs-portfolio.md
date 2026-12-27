@@ -2,7 +2,7 @@
 
 > Discover the exact SEO strategies that helped my Next.js website rank at the top of Google search results using SSG, dynamic metadata, and Open Graph optimization
 
-- URL: https://pulkit.blog/seo-for-nextjs-portfolio/
+- URL: https://pulkit.blog/seo-for-nextjs-portfolio
 - Published: December 21, 2025
 - Tags: SEO, Next.js, MDX, Open Graph, Meta Tags, Web Development
 

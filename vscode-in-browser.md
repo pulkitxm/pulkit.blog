@@ -2,7 +2,7 @@
 
 > Guide on setting up a VSCode Server in your browser using Docker
 
-- URL: https://pulkit.blog/vscode-in-browser/
+- URL: https://pulkit.blog/vscode-in-browser
 - Published: July 4, 2024
 - Tags: VSCode, Code Server, Docker, Web IDE, DevOps, Developer Tools
 

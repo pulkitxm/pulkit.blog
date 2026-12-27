@@ -2,7 +2,7 @@
 
 > Learn how branded types can prevent ID mix-ups and enforce domain rules across your TypeScript, Next.js, Drizzle, and Zod codebase.
 
-- URL: https://pulkit.blog/branded-types-in-typescript/
+- URL: https://pulkit.blog/branded-types-in-typescript
 - Published: December 26, 2025
 - Tags: TypeScript, Type Safety, Branded Types, Drizzle ORM, Zod, Node.js
 

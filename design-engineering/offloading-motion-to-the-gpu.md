@@ -2,7 +2,7 @@
 
 > Fix janky CSS animations by understanding the rendering pipeline. Learn which properties trigger GPU acceleration, why transform beats width, and when to choose CSS over JavaScript.
 
-- URL: https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu/
+- URL: https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu
 - Published: February 3, 2026
 - Tags: CSS, Animations, Performance, Motion Design, GPU Acceleration
 - Part of: [Design Engineering](https://pulkit.blog/design-engineering.md)
@@ -50,7 +50,7 @@ The goal isn't to pick a side. It's to know when each approach makes sense. Let'
 
 Nothing teaches better than fixing something broken. Here's a demo with two grids animating identically, but using different CSS properties. Click "Block Main Thread" to simulate JavaScript doing heavy work.
 
-**Interactive demo: Janky vs smooth.** [Try it on the page](https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu/).
+**Interactive demo: Janky vs smooth.** [Try it on the page](https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu).
 
 Both grids animate a pulsing effect. The left grid animates `width` and `height`. The right grid animates only `transform: scale()`. Same visual result, completely different performance.
 
@@ -100,7 +100,7 @@ The difference? The first version changes `width` and `height`, which trigger la
 
 Understanding why some animations are smooth and others aren't requires understanding how browsers render pages. Every frame goes through up to four steps.
 
-![Diagram showing the browser rendering pipeline with four stages: Style, Layout, Paint, and Composite](https://pulkit.blog/assets/content/blogs/offloading-motion-to-the-gpu/rendering-pipeline.webp)
+![Changing width runs style, layout, paint, and composite; background skips layout; transform skips layout and paint](https://pulkit.blog/assets/content/blogs/offloading-motion-to-the-gpu/rendering-pipeline.webp)
 
 - **Style** calculates which CSS rules apply to which elements. This happens on every frame where styles might change.
 
@@ -112,12 +112,6 @@ Understanding why some animations are smooth and others aren't requires understa
 
 The key insight is that these steps cascade. If you trigger Layout, you also trigger Paint and Composite. If you trigger Paint, you also trigger Composite. But if you only trigger Composite, you skip Layout and Paint entirely.
 
-```text
-width change:      Style → Layout → Paint → Composite  (slowest)
-background change: Style → Paint → Composite           (slow)
-transform change:  Style → Composite                   (fastest)
-```
-
 ## GPU Acceleration
 
 Modern browsers have a superpower. They can offload certain animations to the GPU, freeing up the main thread to do other work.
@@ -126,7 +120,7 @@ Two properties get this special treatment: `transform` and `opacity`.
 
 When you animate these properties, the browser creates a separate layer for the element and hands it to the GPU. The GPU can move, rotate, scale, and fade that layer without touching the main thread. Your JavaScript can be running expensive calculations, and the animation stays smooth.
 
-**Interactive demo: Gpu acceleration.** [Try it on the page](https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu/).
+**Interactive demo: Gpu acceleration.** [Try it on the page](https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu).
 
 Add some load to the page using the button above. Notice how the transform animation keeps running smoothly while the width animation stutters. That's GPU acceleration in action.
 
@@ -172,7 +166,7 @@ Your monitor refreshes 60 times per second (or more, but let's use 60 as the bas
 
 Miss that budget and you drop a frame. Drop enough frames and users notice. Drop a lot and they feel it as jank.
 
-![Diagram showing frame timing with 16.67ms budgets and dropped frames](https://pulkit.blog/assets/content/blogs/offloading-motion-to-the-gpu/frame-budget.webp)
+![Five frames of 16.67 ms each: the third takes too long, so the fourth is dropped](https://pulkit.blog/assets/content/blogs/offloading-motion-to-the-gpu/frame-budget.webp)
 
 What eats into your frame budget?
 
@@ -208,7 +202,7 @@ A button that scales on hover doesn't need JavaScript.
 }
 ```
 
-**Interactive demo: Hover button.** [Try it on the page](https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu/).
+**Interactive demo: Hover button.** [Try it on the page](https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu).
 
 This runs at 60fps regardless of what else is happening on your page. No React re-renders. No state management. Just CSS doing what CSS does well.
 
@@ -254,7 +248,7 @@ Loading spinners, pulsing indicators, scrolling marquees. These should always be
 }
 ```
 
-**Interactive demo: Infinite animation.** [Try it on the page](https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu/).
+**Interactive demo: Infinite animation.** [Try it on the page](https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu).
 
 A JavaScript spinner would need to run code 60 times per second forever. A CSS spinner tells the GPU "rotate this layer continuously" and never touches the main thread again.
 
@@ -270,7 +264,7 @@ JavaScript animations have capabilities CSS can't match.
 
 When you click rapidly between states, CSS transitions restart from the beginning. JavaScript animations can preserve velocity and curve smoothly to new targets.
 
-**Interactive demo: Interruptibility comparison.** [Try it on the page](https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu/).
+**Interactive demo: Interruptibility comparison.** [Try it on the page](https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu).
 
 Click the targets rapidly. The CSS version jumps. The JavaScript version (using spring physics) flows. For interactive UI where users move faster than animations complete, JavaScript handles it better.
 
@@ -318,7 +312,7 @@ CSS animations using `transform` and `opacity` get promoted to their own composi
 
 JavaScript animations work differently. Framer Motion, React Spring, and similar libraries use `requestAnimationFrame` to update element positions. Each frame, your code runs on the main thread. If the main thread is busy doing other work, your animation waits its turn. Frames get dropped.
 
-**Interactive demo: Performance stress test.** [Try it on the page](https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu/).
+**Interactive demo: Performance stress test.** [Try it on the page](https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu).
 
 Increase the item count and add some artificial load. The CSS side keeps moving at 60fps. The JavaScript side starts stuttering. This isn't a criticism of Framer Motion. It's just physics. You can't run JavaScript off the main thread.
 
@@ -328,7 +322,7 @@ The bundle size difference matters too. CSS animations ship with the browser. Fr
 
 Let's put this into practice. We'll build a pulsing notification dot that runs forever without draining batteries.
 
-**Interactive demo: Notification dot.** [Try it on the page](https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu/).
+**Interactive demo: Notification dot.** [Try it on the page](https://pulkit.blog/design-engineering/offloading-motion-to-the-gpu).
 
 The bad version:
 

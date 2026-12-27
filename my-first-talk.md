@@ -2,7 +2,7 @@
 
 > My first public talk about interface experiments and building a browsable project gallery.
 
-- URL: https://pulkit.blog/my-first-talk/
+- URL: https://pulkit.blog/my-first-talk
 - Published: June 13, 2026
 - Tags: AI, Claude, Fable 5, Claude Code, Building in Public, Public Speaking, Noveum
 
@@ -12,7 +12,7 @@ I launched a project, watched it do numbers I've never seen on anything I've mad
 
 ## UI experiments
 
-The [experiment gallery](https://pulkit.page/claude-directory/) collects responsive interface experiments with screenshots, short recordings, interactive previews and source links. Browse by category or search for a project.
+The [experiment gallery](https://pulkit.page/claude-directory) collects responsive interface experiments with screenshots, short recordings, interactive previews and source links. Browse by category or search for a project.
 
 ## My first talk
 

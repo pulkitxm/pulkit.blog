@@ -2,7 +2,7 @@
 
 > Understand caching fundamentals: what it is, why it matters, and how to use it. Learn about cache architecture, key-value access patterns, and real-world examples with Redis and Memcached.
 
-- URL: https://pulkit.blog/system-design/caching/
+- URL: https://pulkit.blog/system-design/caching
 - Published: January 8, 2026
 - Tags: System Design, Caching, Redis, Memcached, CDN
 - Part of: [System Design](https://pulkit.blog/system-design.md)
@@ -26,7 +26,7 @@ Caching is one of the most effective ways to get performance out of your system.
 
 ## What is Caching?
 
-![Caching is a technique to avoid expensive operations by storing frequently accessed data in faster storage](https://pulkit.blog/assets/content/blogs/caching/cache-db.webp)
+![A server reads from a cache holding a fast copy of data and goes to the slow database only when needed](https://pulkit.blog/assets/content/blogs/caching/cache-db.webp)
 
 A cache is anything that helps you avoid an expensive network I/O, disk I/O, or computation. In any computer system, there are only three things that can be expensive:
 
@@ -84,7 +84,7 @@ The first request still hits the database. But every subsequent request for the 
 
 The typical caching architecture looks like this:
 
-![The typical caching architecture looks like this](https://pulkit.blog/assets/content/blogs/caching/request-flow.webp)
+![The API checks the cache first, reads the database only on a miss, and stores the result in the cache](https://pulkit.blog/assets/content/blogs/caching/request-flow.webp)
 
 Here's the flow:
 
@@ -296,18 +296,16 @@ When streaming a cricket match or football game, users are watching the most rec
 
 The last 10-15 minutes of the stream is cached on CDN edge servers. When millions of viewers request the same segment, it's served from the nearest CDN node, not the origin server.
 
-```text
-Origin Server (far) → CDN Edge (near) → User
+![A viewer gets the last 15 minutes from a CDN edge nearby; the far origin holds the whole stream](https://pulkit.blog/assets/content/blogs/caching/live-stream.webp)
 
-* Most recent segments cached at edge
-* Older segments fetched from origin on demand
-```
+- Most recent segments are cached at the edge
+- Older segments are fetched from the origin on demand
 
 ## Popular Caching Solutions
 
 ### Redis
 
-![Redis is the most popular caching solution today](https://pulkit.blog/assets/content/blogs/caching/redis.webp)
+![Redis data types: string, list, set, sorted set, and hash](https://pulkit.blog/assets/content/blogs/caching/redis.webp)
 
 Redis is the most popular caching solution today. It's an in-memory data store that supports:
 
@@ -341,7 +339,7 @@ await redis.lpush("notifications:abc", JSON.stringify(notification));
 
 ### Memcached
 
-![Memcached is simpler than Redis. It's a pure key-value store without the advanced data structures. It's lightweight and fast, good for simple caching needs](https://pulkit.blog/assets/content/blogs/caching/memcached.webp)
+![Memcached maps each key to one value and nothing else](https://pulkit.blog/assets/content/blogs/caching/memcached.webp)
 
 Memcached is simpler than Redis. It's a pure key-value store without the advanced data structures. It's lightweight and fast, good for simple caching needs.
 
@@ -378,7 +376,7 @@ Add caching when you've identified a clear pattern of repeated expensive operati
 
 ## Populating the Cache
 
-![Populating the cache](https://pulkit.blog/assets/content/blogs/caching/populating-cache.webp)
+![Lazy caching fills the cache after a read misses; eager caching fills it when the data is written](https://pulkit.blog/assets/content/blogs/caching/populating-cache.webp)
 
 Cache typically sits between your API server and your database. Logically, that's where it belongs. When a request comes in, the API server checks the cache first. If the data exists, return it. If not, query the database, store the result in cache, then return to the user.
 
@@ -386,7 +384,7 @@ But how does data get into the cache in the first place? There are two main appr
 
 ### Lazy Population (Most Common)
 
-![Lazy population means you don't proactively push data into the cache. Instead, you let requests come in, experience cache misses, and then populate the cache.](https://pulkit.blog/assets/content/blogs/caching/lazy-update.webp)
+![The API misses in the cache, queries the database, and saves the row in the cache with a TTL](https://pulkit.blog/assets/content/blogs/caching/lazy-update.webp)
 
 Lazy population means you don't proactively push data into the cache. Instead, you let requests come in, experience cache misses, and then populate the cache.
 
@@ -438,7 +436,7 @@ Once the TTL expires, the key is automatically deleted. This ensures your cache 
 
 ### Eager Population
 
-![Eager population](https://pulkit.blog/assets/content/blogs/caching/eager-update.webp)
+![A new score is written to MySQL and Redis in the same request, so readers always get a fresh value from Redis](https://pulkit.blog/assets/content/blogs/caching/eager-update.webp)
 
 Sometimes lazy population isn't enough. You know certain data will be accessed heavily, so you proactively push it to the cache. This is eager population.
 
@@ -474,24 +472,8 @@ async function updateScore(matchId: string, newScore: Score): Promise<void> {
 
 When the commentator updates the score, it goes to both database and cache simultaneously. The next read request gets the updated score immediately. No waiting for expiry.
 
-```text
-Commentator updates score
-         │
-         ▼
-    ┌─────────┐
-    │   API   │
-    └────┬────┘
-         │
-    ┌────┴────┐
-    │         │
-    ▼         ▼
-┌───────┐ ┌───────┐
-│ MySQL │ │ Redis │
-└───────┘ └───────┘
-
-* Both updated in the same request
-* Next read gets fresh data from cache
-```
+- Both are updated in the same request
+- The next read gets fresh data from the cache
 
 #### 2. Proactively Push Anticipated Data
 
@@ -554,7 +536,7 @@ Most applications use lazy population for 90% of their caching. Eager population
 
 ## Scaling the Cache
 
-![Scaling the cache](https://pulkit.blog/assets/content/blogs/caching/scaling.webp)
+![Three ways to scale a cache: a bigger node, replicas for more reads, and shards for more writes](https://pulkit.blog/assets/content/blogs/caching/scaling.webp)
 
 Cache is just a faster database. The scaling techniques are identical to how you'd scale any database. I wrote about scaling databases in depth here as well -> "[Before You Scale](https://pulkit.blog/system-design/understanding-database-scaling-sharding.md#before-you-scale)".
 
@@ -572,18 +554,7 @@ This works until you hit hardware limits. A single Redis instance can handle a l
 
 When your cache is read-heavy (most caches are), add read replicas.
 
-```text
-              ┌─────────────┐
-              │   Master    │ ← All writes
-              └──────┬──────┘
-                     │
-           ┌─────────┼─────────┐
-           │         │         │
-           ▼         ▼         ▼
-      ┌─────────┐┌─────────┐┌─────────┐
-      │ Replica ││ Replica ││ Replica │ ← Reads distributed
-      └─────────┘└─────────┘└─────────┘
-```
+![A master takes all writes and three replicas serve the reads](https://pulkit.blog/assets/content/blogs/caching/read-replicas.webp)
 
 - Writes go to master
 - Reads are distributed across replicas
@@ -596,19 +567,7 @@ This scales reads. If one replica can handle 100k reads/second, three replicas c
 
 When you have too much data for a single node, shard your cache.
 
-```text
-                    ┌─────────┐
-                    │   API   │
-                    └────┬────┘
-                         │
-           ┌─────────────┼─────────────┐
-           │             │             │
-           ▼             ▼             ▼
-      ┌─────────┐   ┌─────────┐   ┌─────────┐
-      │ Shard 1 │   │ Shard 2 │   │ Shard 3 │
-      │  (A-I)  │   │  (J-R)  │   │  (S-Z)  │
-      └─────────┘   └─────────┘   └─────────┘
-```
+![The API sends each key to one of three shards: A to I, J to R, or S to Z](https://pulkit.blog/assets/content/blogs/caching/shards.webp)
 
 - Data is partitioned across multiple cache nodes
 - Each shard holds a mutually exclusive subset of data
@@ -646,7 +605,7 @@ The scaling techniques for caches are identical to databases because caches are 
 
 ## Caching at Different Levels
 
-![Caching at different levels](https://pulkit.blog/assets/content/blogs/caching/caching-at-different-levels.webp)
+![Caching layers from nearest to farthest: browser, CDN, API, Redis, and database](https://pulkit.blog/assets/content/blogs/caching/caching-at-different-levels.webp)
 
 Redis is the most common cache, but it's not the only place where you can cache. Literally every component in your infrastructure can cache something. The question is: should it?
 
@@ -670,7 +629,7 @@ Bank account balances, financial summaries, real-time inventory - these need the
 
 ### Client-Side Caching
 
-![Client-side caching](https://pulkit.blog/assets/content/blogs/caching/client-side-cache.webp)
+![Images, scripts, settings, and progress are kept on your device, so no request goes to the server](https://pulkit.blog/assets/content/blogs/caching/client-side-cache.webp)
 
 The closest cache to the user is on the user's device itself: browser storage, mobile app storage.
 
@@ -703,7 +662,7 @@ function saveUserPreferences(prefs: UserPreferences): void {
 
 ### Content Delivery Networks (CDN)
 
-![Content Delivery Networks](https://pulkit.blog/assets/content/blogs/caching/cdn.webp)
+![A user in India is served by the Mumbai edge, which asks the origin in Sydney only on a miss](https://pulkit.blog/assets/content/blogs/caching/cdn.webp)
 
 CDNs are geographically distributed caching servers. They're designed to serve static content (images, videos, JS bundles) from a location close to the user.
 
@@ -711,29 +670,17 @@ CDNs are geographically distributed caching servers. They're designed to serve s
 
 Let's say your servers are in India. A user in the US makes a request:
 
-```text
-US User → Atlantic Ocean → India Server → Atlantic Ocean → US User
-```
+![A user in the US reaches a server in India, crossing the Atlantic twice](https://pulkit.blog/assets/content/blogs/caching/far-server.webp)
 
 That's a round trip across the globe. Latency is high.
 
 With a CDN:
 
-```text
-US User → US CDN Server → Response
-```
+![A user in the US gets the answer from a CDN in the US, without reaching the server in India](https://pulkit.blog/assets/content/blogs/caching/near-server.webp)
 
 The CDN server in the US has a cached copy. No trans-Atlantic trip needed.
 
 **How CDNs work:**
-
-```text
-User (India) ──→ Mumbai CDN ──→ (if miss) ──→ Origin Server (Sydney)
-                     │                              │
-                     │◄─────── cache response ──────┘
-                     │
-                     └──→ Return to user
-```
 
 1. User's request goes to the **nearest CDN server** (automatic, that's the magic of CDNs)
 2. If CDN has the data → serve immediately
@@ -757,7 +704,7 @@ Like any cache, CDN entries have TTL. After expiration, the next request goes to
 
 ### Remote Cache (Redis)
 
-![Remote cache](https://pulkit.blog/assets/content/blogs/caching/remote-cache.webp)
+![Three API servers share one Redis cache, which sits in front of the database](https://pulkit.blog/assets/content/blogs/caching/remote-cache.webp)
 
 This is what we've been discussing throughout this article. A centralized cache accessible by all your API servers over the network.
 
@@ -767,25 +714,6 @@ This is what we've been discussing throughout this article. A centralized cache 
 - Accessible over network (not local to any single server)
 - Stores data in memory (fast)
 - Shared across your entire infrastructure
-
-```text
-┌──────────┐     ┌──────────┐     ┌──────────┐
-│ API 1    │     │ API 2    │     │ API 3    │
-└────┬─────┘     └────┬─────┘     └────┬─────┘
-     │                │                │
-     └────────────────┼────────────────┘
-                      │
-                      ▼
-               ┌─────────────┐
-               │    Redis    │
-               │   (Cache)   │
-               └─────────────┘
-                      │
-                      ▼
-               ┌─────────────┐
-               │  Database   │
-               └─────────────┘
-```
 
 All API servers share the same cache. User hits API Server 1, data gets cached. Next request hits API Server 2, cache hit - same data served.
 

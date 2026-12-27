@@ -2,7 +2,7 @@
 
 > Master database scaling from vertical to horizontal scaling, read replicas, sharding strategies, and partitioning techniques. Learn when to use synchronous vs asynchronous replication and how to choose the right shard key.
 
-- URL: https://pulkit.blog/system-design/understanding-database-scaling-sharding/
+- URL: https://pulkit.blog/system-design/understanding-database-scaling-sharding
 - Published: January 7, 2026
 - Tags: System Design, Database, Sharding, Replication, Scalability
 - Part of: [System Design](https://pulkit.blog/system-design.md)
@@ -58,7 +58,7 @@ async function getUser(id: string) {
 
 The simplest approach to scaling is vertical scaling, making your existing database server more powerful.
 
-![Diagram showing vertical scaling by adding more CPU, RAM, and disk to a single server](https://pulkit.blog/assets/content/blogs/database-scaling/vertical-scaling.webp)
+![Vertical scaling: the same server gets more CPU, RAM, and disk](https://pulkit.blog/assets/content/blogs/database-scaling/vertical-scaling.webp)
 
 **What it means:**
 
@@ -86,7 +86,7 @@ Vertical scaling is usually your first step. It's simple and effective until you
 
 Instead of making one server bigger, horizontal scaling means adding more servers to distribute the load.
 
-![Diagram showing horizontal scaling by adding multiple servers to distribute load](https://pulkit.blog/assets/content/blogs/database-scaling/horizontal-scaling.webp)
+![Horizontal scaling: one server becomes three servers of the same size](https://pulkit.blog/assets/content/blogs/database-scaling/horizontal-scaling.webp)
 
 **What it means:**
 
@@ -117,7 +117,7 @@ When your application is read-heavy (common scenario: 90% reads, 10% writes), yo
 
 **How it works:**
 
-![Diagram showing primary database with multiple read replicas for scaling read operations](https://pulkit.blog/assets/content/blogs/database-scaling/read-replicas.webp)
+![The app writes to the primary and reads from two replicas, which receive a copy of every write](https://pulkit.blog/assets/content/blogs/database-scaling/read-replicas.webp)
 
 1. You have a primary (master) database that handles all writes
 2. One or more replica databases receive copies of the data
@@ -159,15 +159,7 @@ When you have replicas, changes on the master need to be sent to replicas to mai
 
 The master waits for the replica to confirm it received the data before acknowledging the write to the client.
 
-```text
-Client → API → Master → Replica
-                  ↓         ↓
-              (write)   (write)
-                  ↓         ↓
-              (wait) ← (confirm)
-                  ↓
-              (ack to client)
-```
+![The master writes, waits for the replica to confirm, and only then tells the client it is done](https://pulkit.blog/assets/content/blogs/database-scaling/sync-replication.webp)
 
 **Characteristics:**
 
@@ -181,13 +173,7 @@ Use synchronous replication when data consistency is critical (financial transac
 
 The master acknowledges the write immediately and sends data to replicas in the background.
 
-```text
-Client → API → Master → (async) → Replica
-                  ↓
-              (write)
-                  ↓
-              (ack to client immediately)
-```
+![The master tells the client it is done at once and copies to the replica later](https://pulkit.blog/assets/content/blogs/database-scaling/async-replication.webp)
 
 **Characteristics:**
 
@@ -210,15 +196,7 @@ This keeps the system fast while preserving the “I just updated it, why don’
 
 Once you replicate data across nodes, you're implicitly making trade-offs described by the **CAP theorem**. It states that a distributed system can only guarantee **two out of three** properties:
 
-```text
-        Consistency
-            /\
-           /  \
-          /    \
-         /  ??  \
-        /________\
- Availability    Partition Tolerance
-```
+![Consistency, availability, and partition tolerance: pick two](https://pulkit.blog/assets/content/blogs/database-scaling/cap-theorem.webp)
 
 - **Consistency (C)**: Every read returns the most recent write. All nodes see the same data at the same time.
 - **Availability (A)**: Every request gets a response, even if it might not be the latest data.
@@ -247,7 +225,7 @@ Most systems aren't purely one or the other. You might use synchronous replicati
 
 ### Sharding
 
-![Diagram showing data distributed across multiple database shards](https://pulkit.blog/assets/content/blogs/database-scaling/sharding.webp)
+![3 million rows are split by letter across three shards of 1 million rows each](https://pulkit.blog/assets/content/blogs/database-scaling/sharding.webp)
 
 When one node cannot handle all your data or load, you split the data into multiple exclusive subsets called **shards**.
 
@@ -258,17 +236,7 @@ When one node cannot handle all your data or load, you split the data into multi
 - Shards are independent, no replication between them
 - Your application (or a proxy) routes requests to the correct shard
 
-```text
-                    ┌─────────┐
-                    │   API   │
-                    └────┬────┘
-           ┌─────────────┼─────────────┐
-           ↓             ↓             ↓
-      ┌─────────┐   ┌─────────┐   ┌─────────┐
-      │ Shard 1 │   │ Shard 2 │   │ Shard 3 │
-      │ (A-I)   │   │ (J-R)   │   │ (S-Z)   │
-      └─────────┘   └─────────┘   └─────────┘
-```
+![The API sends each request to one of three shards: A to I, J to R, or S to Z](https://pulkit.blog/assets/content/blogs/database-scaling/route-to-shard.webp)
 
 **Key considerations:**
 
@@ -296,7 +264,7 @@ async function getUser(userId: string) {
 
 ## Sharding vs Partitioning
 
-![Diagram comparing sharding across servers vs partitioning within a single server](https://pulkit.blog/assets/content/blogs/database-scaling/sharding-vs-partioning.webp)
+![Partitioning splits data into parts inside one server; sharding puts each part on its own server](https://pulkit.blog/assets/content/blogs/database-scaling/sharding-vs-partioning.webp)
 
 These terms are often mixed up. Here’s the clean way to think about them:
 
@@ -357,20 +325,13 @@ Here's the math:
 
 **Before (Single Server):**
 
-```text
-API Server → Database (1000 WPS max)
-Current load: 1500 WPS needed
-```
+![1,500 writes a second are needed, but one database takes only 1,000](https://pulkit.blog/assets/content/blogs/database-scaling/one-server-load.webp)
 
 **After (Two Shards with 50-50 split):**
 
-```text
-            ┌─ Shard 1 (50% data) → 750 WPS
-API Server ─┤
-            └─ Shard 2 (50% data) → 750 WPS
+![Two shards each hold half the data and take 750 writes a second](https://pulkit.blog/assets/content/blogs/database-scaling/two-shard-load.webp)
 
 Total capacity: 1500 WPS
-```
 
 **Key insight**: By adding one more database server and splitting the data 50-50:
 
@@ -394,7 +355,7 @@ When we "split" the 100GB data, we could use either approach. Deciding which one
 
 ### Horizontal Partitioning (Row-based Split)
 
-![Diagram showing horizontal partitioning splitting data by rows](https://pulkit.blog/assets/content/blogs/database-scaling/horizontal-partitioning.webp)
+![Rows are split into five partitions from A to Z, and each keeps every column](https://pulkit.blog/assets/content/blogs/database-scaling/horizontal-partitioning.webp)
 
 This is the most common approach. You split data by **rows** based on some criteria.
 
@@ -406,15 +367,7 @@ Original table (100GB):
 products table: product_id, name, category, price, stock, ...
 ```
 
-Partition by first letter of product name:
-
-```text
-Partition A: Names starting with A-D  → 30GB
-Partition B: Names starting with E-H  → 10GB
-Partition C: Names starting with I-M  → 30GB
-Partition D: Names starting with N-R  → 20GB
-Partition E: Names starting with S-Z  → 10GB
-```
+Partition by first letter of product name. In the picture above, partitions A to E run from top to bottom.
 
 Each partition has **all columns** but only a **subset of rows**.
 
@@ -459,7 +412,7 @@ async function getProduct(name: string) {
 
 ### Vertical Partitioning (Column-based Split)
 
-![Diagram showing vertical partitioning splitting data by columns](https://pulkit.blog/assets/content/blogs/database-scaling/vertical-partitioning.webp)
+![Columns are split into a hot 20 GB part with name and email and a cold 80 GB part with address, bio, and avatar](https://pulkit.blog/assets/content/blogs/database-scaling/vertical-partitioning.webp)
 
 Split data by **columns**, keeping frequently accessed columns together and separating rarely used ones.
 
@@ -471,15 +424,7 @@ Original table (100GB):
 users: user_id, name, email, country, address, preferences, bio, avatar_url, ...
 ```
 
-Vertical partitioning:
-
-```text
-Partition 1 (Hot data - frequently accessed):
-  user_id, name, email, country → 20GB
-
-Partition 2 (Cold data - rarely accessed):
-  user_id, address, preferences, bio, avatar_url → 80GB
-```
+Vertical partitioning splits it in two. Partition 1 is hot and holds `user_id`, `name`, `email`, and `country`. Partition 2 is cold and holds `user_id`, `address`, `preferences`, `bio`, and `avatar_url`.
 
 Each partition has **all rows** but only a **subset of columns**.
 
@@ -504,26 +449,13 @@ SELECT name, email, address, bio FROM users WHERE user_id = 500;
 
 Let's say you have 100GB of total data. You horizontally partition it into 5 mutually exclusive partitions:
 
-```text
-            100GB Total Data
-                  ↓
-    ┌──────┬──────┬──────┬──────┬──────┐
-    │ 30GB │ 10GB │ 30GB │ 20GB │ 10GB │
-    │  A   │  B   │  C   │  D   │  E   │
-    └──────┴──────┴──────┴──────┴──────┘
-```
+![100 GB split into parts A to E of 30, 10, 30, 20, and 10 GB](https://pulkit.blog/assets/content/blogs/database-scaling/five-parts.webp)
 
 Now you need to decide how to distribute these 5 partitions across your database servers (shards).
 
 **Option 1: One partition per server (5 shards)**
 
-```text
-Shard 1: Partition A [30GB]
-Shard 2: Partition B [10GB]
-Shard 3: Partition C [30GB]
-Shard 4: Partition D [20GB]
-Shard 5: Partition E [10GB]
-```
+![Five shards with one part each: 30, 10, 30, 20, and 10 GB](https://pulkit.blog/assets/content/blogs/database-scaling/five-shards.webp)
 
 - Maximum parallelism
 - Highest cost (5 servers)
@@ -531,10 +463,7 @@ Shard 5: Partition E [10GB]
 
 **Option 2: Multiple partitions per server (2 shards)**
 
-```text
-Shard 1: Partition A [30GB] + Partition C [30GB] → 60GB total
-Shard 2: Partition B [10GB] + Partition D [20GB] + Partition E [10GB] → 40GB total
-```
+![Shard 1 holds parts A and C, 60 GB; shard 2 holds B, D, and E, 40 GB](https://pulkit.blog/assets/content/blogs/database-scaling/two-shards.webp)
 
 - Cost-effective (2 servers)
 - Each shard handles more load
@@ -542,11 +471,7 @@ Shard 2: Partition B [10GB] + Partition D [20GB] + Partition E [10GB] → 40GB t
 
 **Option 3: Mixed approach (3 shards)**
 
-```text
-Shard 1: Partition A [30GB] + Partition B [10GB] → 40GB
-Shard 2: Partition C [30GB]                      → 30GB
-Shard 3: Partition D [20GB] + Partition E [10GB] → 30GB
-```
+![Shard 1 holds parts A and B, 40 GB; shard 2 holds C, 30 GB; shard 3 holds D and E, 30 GB](https://pulkit.blog/assets/content/blogs/database-scaling/three-shards.webp)
 
 - Balanced approach
 - Can optimize based on access patterns
@@ -567,11 +492,7 @@ The choice depends on:
 
 **3. Access Patterns**
 
-```text
-Partition A: 1000 queries/sec  → Needs dedicated shard
-Partition B: 100 queries/sec   → Can share with others
-Partition E: 50 queries/sec    → Can share with others
-```
+![Part A gets 1,000 queries a second and needs its own shard; parts B and E get 100 and 50 and can share](https://pulkit.blog/assets/content/blogs/database-scaling/query-load.webp)
 
 **4. Growth Expectations**
 
@@ -592,11 +513,7 @@ When you shard your database, you need a strategy to decide which data goes wher
 
 **1. Range-based Sharding**
 
-```text
-User IDs 1-1,000,000     → Shard 1
-User IDs 1,000,001-2M    → Shard 2
-User IDs 2M-3M           → Shard 3
-```
+![User IDs up to 1M go to shard 1, 1M to 2M to shard 2, and 2M to 3M to shard 3](https://pulkit.blog/assets/content/blogs/database-scaling/by-range.webp)
 
 - **Pros**: Simple to implement, easy to add new shards
 - **Cons**: Risk of uneven distribution (hot spots) if IDs aren't uniformly distributed
@@ -617,22 +534,14 @@ function getShard(userId: string): number {
 
 **3. Geographic Sharding**
 
-```text
-US users       → US datacenter shard
-EU users       → EU datacenter shard
-Asia users     → Asia datacenter shard
-```
+![US, EU, and Asia users each go to the shard in their own region](https://pulkit.blog/assets/content/blogs/database-scaling/by-region.webp)
 
 - **Pros**: Lower latency, data residency compliance (GDPR)
 - **Cons**: Uneven distribution if user base isn't geographically balanced
 
 **4. Entity-based (Tenant) Sharding**
 
-```text
-Company A's data → Shard 1
-Company B's data → Shard 2
-Company C's data → Shard 3
-```
+![Companies A, B, and C each get their own shard](https://pulkit.blog/assets/content/blogs/database-scaling/by-tenant.webp)
 
 - **Pros**: Easy data isolation, good for multi-tenant SaaS
 - **Cons**: Large tenants can create hot spots
@@ -746,12 +655,7 @@ Here's how partitioning and sharding can be combined (or not):
 
 #### Scenario 1: No Sharding, No Partitioning
 
-```text
-┌─────────────────┐
-│   Database      │
-│  [All Data]     │  ← Everything in one place
-└─────────────────┘
-```
+![One database holds all the data](https://pulkit.blog/assets/content/blogs/database-scaling/one-database.webp)
 
 - Simplest setup
 - All data in one table
@@ -760,14 +664,7 @@ Here's how partitioning and sharding can be combined (or not):
 
 #### Scenario 2: No Sharding, With Partitioning
 
-```text
-┌─────────────────────────┐
-│      Database           │
-│  [2024 Data]            │  ← Partitioned by year
-│  [2023 Data]            │
-│  [2022 Data]            │
-└─────────────────────────┘
-```
+![One database holds the 2024, 2023, and 2022 data in separate partitions](https://pulkit.blog/assets/content/blogs/database-scaling/partitioned-database.webp)
 
 - Better query performance (queries scan less data)
 - Easier to archive old data
@@ -776,12 +673,7 @@ Here's how partitioning and sharding can be combined (or not):
 
 #### Scenario 3: With Sharding, No Partitioning
 
-```text
-┌─────────────┐  ┌─────────────┐  ┌─────────────┐
-│  Shard 1    │  │  Shard 2    │  │  Shard 3    │
-│  [A-I data] │  │  [J-R data] │  │  [S-Z data] │
-└─────────────┘  └─────────────┘  └─────────────┘
-```
+![Three shards hold A to I, J to R, and S to Z](https://pulkit.blog/assets/content/blogs/database-scaling/sharded-database.webp)
 
 - Scales horizontally
 - Each shard is a simple database
@@ -790,16 +682,7 @@ Here's how partitioning and sharding can be combined (or not):
 
 #### Scenario 4: With Sharding + Partitioning + Read Replicas
 
-```text
-┌─────────────────────┐     ┌─────────────────────┐
-│  Shard 1 (Master)   │     │  Shard 2 (Master)   │
-│   [2024 A-M Data]   │     │   [2024 N-Z Data]   │
-│   [2023 A-M Data]   │     │   [2023 N-Z Data]   │
-└──────┬──────────────┘     └──────┬──────────────┘
-       │                           │
-       ├─ Replica 1                ├─ Replica 1
-       └─ Replica 2                └─ Replica 2
-```
+![Two shards, each split by year and copied to two replicas](https://pulkit.blog/assets/content/blogs/database-scaling/sharded-and-partitioned.webp)
 
 - Maximum scalability and performance
 - Each shard partitions data internally

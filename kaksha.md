@@ -2,7 +2,7 @@
 
 > My mother has spent the last year building the timetable for an entire government school by hand. I finally sat down, made her explain how it actually works, and shipped an Android tablet app for her in one night. This is that story.
 
-- URL: https://pulkit.blog/kaksha/
+- URL: https://pulkit.blog/kaksha
 - Published: August 9, 2026
 - Tags: React Native, Expo, Claude Code, Android, TypeScript, Zod, Building in Public, Product
 

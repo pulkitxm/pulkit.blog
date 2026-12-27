@@ -2,7 +2,7 @@
 
 > Stream real-time Server-Sent Events from FastAPI with sse-starlette's EventSourceResponse for long-running tasks and live updates. Full Python code.
 
-- URL: https://pulkit.blog/sse-with-fastapi/
+- URL: https://pulkit.blog/sse-with-fastapi
 - Published: July 26, 2024
 - Tags: FastAPI, SSE, Server-Sent Events, sse-starlette, EventSourceResponse, Python, Real-time, Streaming, Backend
 
@@ -16,7 +16,7 @@ SSEs (Server-Sent Events) are essentially a subset of a WebSocket connection. Wh
 
 Since the client of our app doesn't need to push any updates to the server for this task, it fits well with the use case.
 
-![Server-Sent Events diagram showing client-server communication](https://pulkit.blog/assets/content/blogs/server-sent-events-with-fastapi/987f4d84-ef91-44d1-89e0-e35ad93742ec.webp)
+![The client opens one connection and the server sends updates over it until the client closes it](https://pulkit.blog/assets/content/blogs/server-sent-events-with-fastapi/987f4d84-ef91-44d1-89e0-e35ad93742ec.webp)
 
 ## Use Cases for a Server-Sent Events (SSE) Server
 

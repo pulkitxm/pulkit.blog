@@ -2,7 +2,7 @@
 
 > Understand CSS transforms and why they're the foundation of performant animations. Learn translate, rotate, scale, the order trap that catches everyone, and how to think in 3D.
 
-- URL: https://pulkit.blog/design-engineering/moving-things-without-moving-them/
+- URL: https://pulkit.blog/design-engineering/moving-things-without-moving-them
 - Published: February 24, 2026
 - Tags: CSS, Transforms, 3D, Animation, Motion Design
 - Part of: [Design Engineering](https://pulkit.blog/design-engineering.md)
@@ -30,7 +30,7 @@ When you position an element with `margin`, `padding`, or `top`/`left`, you're c
 
 Transforms work differently. They're applied after layout is calculated. The browser figures out where everything goes, then transforms are applied visually on top. It's like placing a sticker on a window. The window doesn't change. The sticker just sits there, looking like it's part of the view.
 
-**Interactive demo: Transform vs margin.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them/).
+**Interactive demo: Transform vs margin.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them).
 
 Watch how the margin change pushes the sibling element down, while the transform leaves it untouched. Both buttons appear to move the same distance, but they have completely different effects on the layout around them.
 
@@ -62,7 +62,7 @@ The single-axis versions are cleaner when you only need to move in one direction
 
 **The percentage trick**: Unlike margin or padding, percentages in translate are relative to the element's own dimensions, not its parent. `translateX(100%)` moves the element to the right by its own width. `translateY(-100%)` moves it up by its own height.
 
-**Interactive demo: Translate percentage.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them/).
+**Interactive demo: Translate percentage.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them).
 
 This is incredibly useful for animations where elements need to move based on their own size. Drawer components that slide off-screen use `translateY(100%)` because the drawer always moves by exactly its height, regardless of whether that's 200px or 800px.
 
@@ -86,7 +86,7 @@ This is incredibly useful for animations where elements need to move based on th
 
 Unlike changing `width` and `height`, scaling affects the entire element including its children. Scale a button and its text, icons, and borders all scale proportionally. This is usually what you want for hover effects and enter/exit animations.
 
-**Interactive demo: Scale vs width height.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them/).
+**Interactive demo: Scale vs width height.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them).
 
 Notice how `scale()` keeps everything proportional and doesn't affect layout, while animating `width` and `height` still triggers layout reflow.
 
@@ -125,7 +125,7 @@ Notice how `scale()` keeps everything proportional and doesn't affect layout, wh
 
 You can use degrees, radians, or turns. I stick with degrees because they're the most intuitive.
 
-**Interactive demo: Rotate.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them/).
+**Interactive demo: Rotate.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them).
 
 Rotation is powerful for loading spinners, icon transitions (hamburger to X, arrow to chevron), and decorative effects. It's also essential when combined with translate for more complex animations like items flying into a trash bin or cards being dealt.
 
@@ -145,7 +145,7 @@ Rotation is powerful for loading spinners, icon transitions (hamburger to X, arr
 
 Skew is the least commonly used transform function. It's hard to make skewed elements look good in most UI contexts. But it has its moments for creative effects, italic-like text styling, or building parallelogram shapes without images.
 
-**Interactive demo: Skew.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them/).
+**Interactive demo: Skew.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them).
 
 ## The Order Trap
 
@@ -163,7 +163,7 @@ Here's where transforms get tricky. When you chain multiple transform functions,
 
 These look similar but produce completely different results.
 
-**Interactive demo: Transform order.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them/).
+**Interactive demo: Transform order.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them).
 
 **What's happening**: In the first case, the element translates first (moving right), then rotates. After rotation, the element's "right" direction has changed, so the translation already happened along the original axes. In the second case, the element rotates first, then translates, so it moves 100px along the rotated diagonal. The final position is different.
 
@@ -198,7 +198,7 @@ By default, transforms happen from the center of the element. But you can change
 }
 ```
 
-**Interactive demo: Transform origin.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them/).
+**Interactive demo: Transform origin.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them).
 
 The origin point matters most for rotation and scaling. A scale from the top-left corner feels different from a scale from the center. A rotation around the bottom edge creates a "door opening" effect.
 
@@ -230,7 +230,7 @@ But there's a catch. Without perspective, 3D rotations look flat.
 }
 ```
 
-**Interactive demo: Perspective.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them/).
+**Interactive demo: Perspective.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them).
 
 Perspective defines how far the viewer is from the z-plane. Smaller values create more dramatic perspective (things closer feel much bigger). Larger values create subtler perspective (more like looking from far away).
 
@@ -253,7 +253,7 @@ Perspective defines how far the viewer is from the z-plane. Smaller values creat
 
 For interactive 3D effects, you'll also want `transform-style: preserve-3d` on containers to maintain 3D positioning of nested elements.
 
-**Interactive demo: Tilt card.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them/).
+**Interactive demo: Tilt card.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them).
 
 `App.tsx`
 
@@ -356,7 +356,7 @@ Here are patterns I use constantly.
 
 **Button press feedback**:
 
-**Interactive demo: Button press pattern.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them/).
+**Interactive demo: Button press pattern.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them).
 
 `button.css`
 
@@ -372,7 +372,7 @@ Here are patterns I use constantly.
 
 **Slide-in from below**:
 
-**Interactive demo: Slide in pattern.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them/).
+**Interactive demo: Slide in pattern.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them).
 
 `slide-up.css`
 
@@ -391,7 +391,7 @@ Here are patterns I use constantly.
 
 **Shake for error**:
 
-**Interactive demo: Shake pattern.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them/).
+**Interactive demo: Shake pattern.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them).
 
 `shake.css`
 
@@ -418,7 +418,7 @@ Here are patterns I use constantly.
 
 **Flip card**:
 
-**Interactive demo: Flip card pattern.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them/).
+**Interactive demo: Flip card pattern.** [Try it on the page](https://pulkit.blog/design-engineering/moving-things-without-moving-them).
 
 `flip-card.css`
 

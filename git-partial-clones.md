@@ -2,7 +2,7 @@
 
 > A deep dive into git's three cloning knobs: how partial clone, shallow clone, and sparse checkout actually work under the hood, and the exact recipe that turns a multi-gigabyte clone into a few seconds of download when you only need to touch one file.
 
-- URL: https://pulkit.blog/git-partial-clones/
+- URL: https://pulkit.blog/git-partial-clones
 - Published: August 3, 2026
 - Tags: Git, Partial Clone, Shallow Clone, Sparse Checkout, Monorepo, Performance, Developer Tools, Workflow
 
@@ -44,17 +44,7 @@ A repository is a content-addressed database of four object types, but three mat
 2. **Trees**: directory listings. A tree maps names to blobs (files) and other trees (subdirectories).
 3. **Commits**: a pointer to one root tree, plus parent commit(s), author, and message.
 
-```text
-   commit ──► root tree ──► blob        README.md
-                 │
-                 ├────────► tree        src/
-                 │            ├───────► blob   index.ts
-                 │            └───────► blob   utils.ts
-                 │
-                 └────────► tree        assets/
-                              ├───────► blob   demo.mp4   (30 MB)
-                              └───────► blob   hero.png   (2 MB)
-```
+![A commit points to a root tree, which holds README.md, src with two small files, and assets with a 30 MB video and a 2 MB image](https://pulkit.blog/assets/content/blogs/git-partial-clones/commit-tree.webp)
 
 Every commit in history points at a full snapshot like this. A normal `git clone` downloads **all of it**: every commit ever made, every version of every tree, and every version of every blob. Then it checks out the tip into your working directory.
 
@@ -250,16 +240,7 @@ scalar clone <url>
 
 And the axes, because this is the picture to keep:
 
-```text
-                 history (commits)
-                       ▲
-                       │   ← --depth cuts here
-                       │
-   working tree ◄──────┼──────► content (blobs)
-   (files on disk)     │        ← --filter cuts here
-   ← sparse-checkout   │
-     cuts here         ▼
-```
+![--depth cuts commits, --filter cuts blobs, and sparse-checkout cuts files on your disk](https://pulkit.blog/assets/content/blogs/git-partial-clones/three-cuts.webp)
 
 Three axes, three independent knobs. Any combination is valid, and each one only pays for what it uses.
 
@@ -278,7 +259,7 @@ The thing I love about this corner of git is that nothing here is a workaround. 
 
 Next time a giant repo stands between you and a one-file fix, don't watch the progress bar. Skeleton-clone it, check out the one file, do the surgery, push, and be done before the full clone would have hit double digits.
 
-If you want to go deeper: the [official partial clone docs](https://git-scm.com/docs/partial-clone), the [`git sparse-checkout` reference](https://git-scm.com/docs/git-sparse-checkout), and GitHub's excellent [partial vs shallow clone write-up](https://github.blog/open-source/git/get-up-to-speed-with-partial-clone-and-shallow-clone/) are all worth your time. And if you set this up and hit something weird, reach out, you can find all my socials and a [contact form](https://pulkit.page/contact/).
+If you want to go deeper: the [official partial clone docs](https://git-scm.com/docs/partial-clone), the [`git sparse-checkout` reference](https://git-scm.com/docs/git-sparse-checkout), and GitHub's excellent [partial vs shallow clone write-up](https://github.blog/open-source/git/get-up-to-speed-with-partial-clone-and-shallow-clone/) are all worth your time. And if you set this up and hit something weird, reach out, you can find all my socials and a [contact form](https://pulkit.page/contact).
 
 Happy (skeleton) shipping!
 

@@ -2,7 +2,7 @@
 
 > A deep dive into how I use Cursor AI to ship production features faster than ever, the workflows that actually work, and why my company sponsors the Ultra plan for every engineer
 
-- URL: https://pulkit.blog/how-i-use-cursor/
+- URL: https://pulkit.blog/how-i-use-cursor
 - Published: February 26, 2026
 - Tags: Cursor, AI, Developer Tools, Productivity, Workflow, Web Development
 
@@ -197,7 +197,7 @@ If your company isn't sponsoring AI tools for developers yet, show them the math
 
 And if you're already using Cursor but feel like you're not getting the full value, revisit your rules, be more specific with your prompts, and stop accepting code you haven't read.
 
-If you want personalized Cursor tips or suggestions for your workflow, reach out. I'm happy to help. You can find all my socials and [contact form](https://pulkit.page/contact/).
+If you want personalized Cursor tips or suggestions for your workflow, reach out. I'm happy to help. You can find all my socials and [contact form](https://pulkit.page/contact).
 
 Happy building!
 

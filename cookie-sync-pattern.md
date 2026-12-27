@@ -2,7 +2,7 @@
 
 > How to make localStorage state work with SSR. No more hydration mismatches, no more flash of wrong content. A pattern that works for themes, sidebars, user preferences, and any persisted UI state.
 
-- URL: https://pulkit.blog/cookie-sync-pattern/
+- URL: https://pulkit.blog/cookie-sync-pattern
 - Published: May 4, 2026
 - Tags: Next.js, React, SSR, Hydration, localStorage, State Management, Performance
 
@@ -18,32 +18,7 @@ Here's the pattern I use to fix it.
 
 localStorage is client-only. The server has no access to it. So when you use `atomWithStorage` (Jotai), `persist` middleware (Zustand), or any localStorage-based persistence, you're creating a gap:
 
-```text
-┌─────────────────────────────────────────────────────────────────┐
-│                         SERVER (Node.js)                        │
-├─────────────────────────────────────────────────────────────────┤
-│  • No access to localStorage                                    │
-│  • State initializes with defaults:                             │
-│      theme = "light"                                            │
-│      sidebarWidth = 224                                         │
-│      panelCollapsed = false                                     │
-│  • Renders HTML with default state                              │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-                         HTML sent to browser
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│                         CLIENT (Browser)                        │
-├─────────────────────────────────────────────────────────────────┤
-│  • State library reads localStorage immediately                 │
-│  • Finds persisted values:                                      │
-│      theme = "dark"                                             │
-│      sidebarWidth = 300                                         │
-│      panelCollapsed = true                                      │
-│  • First render uses these values → MISMATCH                    │
-│  • React patches DOM → visible "flash"                          │
-└─────────────────────────────────────────────────────────────────┘
-```
+![The server renders the light theme, a 224 sidebar, and an open panel; the browser has saved dark, 300, and collapsed](https://pulkit.blog/assets/content/blogs/cookie-sync-pattern/mismatch.webp)
 
 Two things happen:
 
@@ -109,26 +84,7 @@ This is explicit about the loading state, which can be good UX for data-fetching
 
 The idea: sync localStorage to a cookie so the server can read it. On subsequent requests, the server knows the user's preferences and renders the correct state from the start. No mismatch, no flash.
 
-```text
-┌──────────────────────────────────────────────────────────────────────────┐
-│                            REQUEST LIFECYCLE                              │
-├──────────────────────────────────────────────────────────────────────────┤
-│                                                                          │
-│  1. BOOTSTRAP SCRIPT (runs before React hydrates)                        │
-│     └─ Reads localStorage → writes preferences to cookie                 │
-│                                                                          │
-│  2. SSR (server receives next request with cookie)                       │
-│     └─ Reads cookie → renders HTML with correct state                    │
-│                                                                          │
-│  3. HYDRATION (client takes over)                                        │
-│     └─ State library initializes with cookie values                      │
-│     └─ Matches server HTML → no mismatch, no flash                       │
-│                                                                          │
-│  4. USER INTERACTION                                                     │
-│     └─ Changes update state + localStorage + cookie                      │
-│                                                                          │
-└──────────────────────────────────────────────────────────────────────────┘
-```
+![A script copies localStorage to a cookie, the server renders from it, React starts from the same values, and each change saves all three](https://pulkit.blog/assets/content/blogs/cookie-sync-pattern/lifecycle.webp)
 
 The first visit still uses defaults (no cookie exists yet). But every visit after that renders correctly from the server. Let me show you the implementation.
 
@@ -323,50 +279,28 @@ You're not replacing your state library. You're adding a sync layer that bridges
 
 On the first visit, there's no cookie yet:
 
-```text
-┌─────────────┐     ┌─────────────┐     ┌─────────────────────────────┐
-│   Request   │ ──► │   Server    │ ──► │ No cookie → use defaults    │
-│  (no cookie)│     │             │     │                             │
-└─────────────┘     └─────────────┘     └─────────────────────────────┘
-                                                      │
-                                                      ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                            CLIENT                                    │
-├─────────────────────────────────────────────────────────────────────┤
-│  1. Bootstrap script runs → writes cookie from localStorage         │
-│  2. React hydrates → prefsTrusted = false                           │
-│  3. useSyncExternalStore → clientReady = false (SSR snapshot)       │
-│  4. Component uses defaults → matches server HTML                   │
-│  5. After hydrate: clientReady = true → shows real values           │
-│  6. Smooth transition if state differs from defaults                │
-└─────────────────────────────────────────────────────────────────────┘
-```
+![The first request has no cookie, so the server sends HTML with the defaults](https://pulkit.blog/assets/content/blogs/cookie-sync-pattern/first-visit.webp)
+
+Then, in the browser:
+
+1. The bootstrap script runs and writes the cookie from localStorage
+2. React hydrates with `prefsTrusted = false`
+3. `useSyncExternalStore` returns `clientReady = false`, the SSR snapshot
+4. The component uses the defaults, which match the server HTML
+5. After hydration, `clientReady = true` and the real values show
+6. The UI transitions smoothly if the state differs from the defaults
 
 On subsequent visits, the cookie exists:
 
-```text
-┌─────────────┐     ┌─────────────┐     ┌─────────────────────────────┐
-│   Request   │ ──► │   Server    │ ──► │ Cookie found → parse prefs  │
-│ (with cookie)│    │             │     │ Use actual user values      │
-└─────────────┘     └─────────────┘     └─────────────────────────────┘
-                                                      │
-                                                      ▼
-                                        ┌─────────────────────────────┐
-                                        │ Render HTML with correct    │
-                                        │ state from the start        │
-                                        └─────────────────────────────┘
-                                                      │
-                                                      ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                            CLIENT                                    │
-├─────────────────────────────────────────────────────────────────────┤
-│  1. Bootstrap script runs → refreshes cookie (in case LS changed)   │
-│  2. React hydrates → prefsTrusted = true                            │
-│  3. State initialized with cookie values                            │
-│  4. localStorage has same values → NO MISMATCH                      │
-│  5. No flash, no React warning                                      │
-└─────────────────────────────────────────────────────────────────────┘
-```
+![Later requests carry the cookie, so the server sends HTML with your saved values](https://pulkit.blog/assets/content/blogs/cookie-sync-pattern/later-visits.webp)
+
+Then, in the browser:
+
+1. The bootstrap script runs and refreshes the cookie, in case localStorage changed
+2. React hydrates with `prefsTrusted = true`
+3. The state starts with the cookie values
+4. localStorage has the same values, so there is no mismatch
+5. No flash and no React warning
 
 The first visit still has the potential for a flash if the user has existing localStorage values from before you implemented this. But subsequent visits are perfect.
 
@@ -413,7 +347,7 @@ The localStorage hydration flash is one of those problems that seems minor until
 
 Cookie sync solves it cleanly for returning users, and first visits degrade gracefully to defaults. It's a bit more code upfront, but the result is a page that looks right from the first paint.
 
-If you have questions or found a better approach, reach out on any of my [socials](https://pulkit.page/contact/). Happy building!
+If you have questions or found a better approach, reach out on any of my [socials](https://pulkit.page/contact). Happy building!
 
 ## Related writing
 

@@ -2,7 +2,7 @@
 
 > Build a custom React context menu with react-contexify, adding items, separators, submenus, and right-click triggers for fast in-app actions.
 
-- URL: https://pulkit.blog/context-menu-in-react/
+- URL: https://pulkit.blog/context-menu-in-react
 - Published: August 10, 2024
 - Tags: React, Context Menu, react-contexify, UI Components, Frontend
 

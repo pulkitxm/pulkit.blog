@@ -2,7 +2,7 @@
 
 > I wanted to rename every Tailwind class on my site so nobody could read my CSS. It didn't hide anything, but it did make every page smaller. Here's what I built and what I learned.
 
-- URL: https://pulkit.blog/tailwind-obfuscation/
+- URL: https://pulkit.blog/tailwind-obfuscation
 - Published: September 20, 2026
 - Tags: Tailwind CSS, CSS, Build Tools, Performance, Web Performance
 

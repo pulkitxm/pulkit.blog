@@ -2,7 +2,7 @@
 
 > Prisma ORM with PostgreSQL setup in Node.js and TypeScript, covering schema, migrations, and type-safe CRUD operations for fewer runtime errors
 
-- URL: https://pulkit.blog/prisma-with-postgresql/
+- URL: https://pulkit.blog/prisma-with-postgresql
 - Published: August 17, 2024
 - Tags: Prisma, Prisma ORM, PostgreSQL, ORM, Node.js, TypeScript, Database, Backend
 

@@ -2,7 +2,7 @@
 
 > Next.js build output symbols decoded: ● means SSG (prerendered as static HTML), ○ Static, ƒ Dynamic, plus how SSG, SSR and ISR work.
 
-- URL: https://pulkit.blog/ssg-in-nextjs/
+- URL: https://pulkit.blog/ssg-in-nextjs
 - Published: January 1, 2026
 - Tags: Next.js, SSG, SSR, ISR, Build Output, React, Web Development
 

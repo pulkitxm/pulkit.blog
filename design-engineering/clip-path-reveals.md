@@ -2,7 +2,7 @@
 
 > clip-path trims elements into circles and polygons, but it is also a powerful animation tool. Learn how inset clipping works, build before and after sliders without extra wrappers, reveal images without layout shift, and fire reveals with Intersection Observer.
 
-- URL: https://pulkit.blog/design-engineering/clip-path-reveals/
+- URL: https://pulkit.blog/design-engineering/clip-path-reveals
 - Published: March 25, 2026
 - Tags: CSS, clip-path, Reveals, Motion Design
 - Part of: [Design Engineering](https://pulkit.blog/design-engineering.md)
@@ -22,7 +22,7 @@ You have probably seen `clip-path` used to turn a box into a triangle or a circl
 
 `clip-path` defines a region. Pixels outside that region are not drawn. Pixels inside stay visible. It is a visual cut, not a change to width, height, or document flow.
 
-**Interactive demo: Clip path basics.** [Try it on the page](https://pulkit.blog/design-engineering/clip-path-reveals/).
+**Interactive demo: Clip path basics.** [Try it on the page](https://pulkit.blog/design-engineering/clip-path-reveals).
 
 Because layout is unchanged, you can stack two full size layers, clip only the top one, and get a perfect split without resizing either child.
 
@@ -32,7 +32,7 @@ Because layout is unchanged, you can stack two full size layers, clip only the t
 
 For interactive wipes and scroll reveals, `inset` is usually the right default. It takes up to four offsets, top, right, bottom, and left, measured from each edge toward the center. A value of `100%` on every side (`inset(100%)`) clips the whole element away. `inset(0)` shows everything.
 
-**Interactive demo: Inset.** [Try it on the page](https://pulkit.blog/design-engineering/clip-path-reveals/).
+**Interactive demo: Inset.** [Try it on the page](https://pulkit.blog/design-engineering/clip-path-reveals).
 
 `inset(0 50% 0 0)` pulls the clip inward from the right by half the width, so only the left half of the layer stays visible. Swap which edge you inset and you change the direction of the wipe.
 
@@ -40,7 +40,7 @@ For interactive wipes and scroll reveals, `inset` is usually the right default. 
 
 A classic pattern is two images aligned in the same box. The top image gets a clip that follows the handle. As the user drags, you update one inset value from `0%` to `100%`.
 
-**Interactive demo: Comparison slider.** [Try it on the page](https://pulkit.blog/design-engineering/clip-path-reveals/).
+**Interactive demo: Comparison slider.** [Try it on the page](https://pulkit.blog/design-engineering/clip-path-reveals).
 
 `comparison-slider-demo.tsx`
 
@@ -114,7 +114,7 @@ You could solve the same problem with two elements and `overflow: hidden` plus a
 
 The same stacking trick works for typography. Layer a stroked outline and a solid fill, then clip each layer with complementary insets. Moving the split line reads as a single treatment instead of a literal slider.
 
-**Interactive demo: Text mask.** [Try it on the page](https://pulkit.blog/design-engineering/clip-path-reveals/).
+**Interactive demo: Text mask.** [Try it on the page](https://pulkit.blog/design-engineering/clip-path-reveals).
 
 `text-mask-demo.tsx`
 
@@ -193,7 +193,7 @@ Here the outline uses something like `inset(0 0 calc(100% - var(--y)) 0)` while 
 
 Animating `height` from `0` to `auto` is still awkward on the web. Animating `clip-path` from fully clipped to `inset(0)` gives a similar feeling with a fixed box. The content is already there, you are only changing what is visible, so surrounding layout does not jump when the reveal finishes.
 
-**Interactive demo: Image reveal.** [Try it on the page](https://pulkit.blog/design-engineering/clip-path-reveals/).
+**Interactive demo: Image reveal.** [Try it on the page](https://pulkit.blog/design-engineering/clip-path-reveals).
 
 `image-reveal-demo.tsx`
 
@@ -270,7 +270,7 @@ A reveal that runs while the element is below the fold might finish before the u
 
 The Intersection Observer API is the lightweight choice. Create an observer with a sensible `threshold`, toggle a class or state when `isIntersecting` is true, and run the `clip-path` transition in CSS or inline styles. If you already ship [Framer Motion](https://www.framer.com/motion/), its `useInView` hook wraps the same idea with a React friendly API, at the cost of pulling the library into that bundle.
 
-**Interactive demo: Scroll reveal.** [Try it on the page](https://pulkit.blog/design-engineering/clip-path-reveals/).
+**Interactive demo: Scroll reveal.** [Try it on the page](https://pulkit.blog/design-engineering/clip-path-reveals).
 
 `scroll-reveal-demo.tsx`
 

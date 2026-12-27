@@ -2,7 +2,7 @@
 
 > Build a horizontal scroll indicator with Framer Motion using the useScroll and useTransform hooks to track scroll progress in React.
 
-- URL: https://pulkit.blog/scroll-indicator-with-framer/
+- URL: https://pulkit.blog/scroll-indicator-with-framer
 - Published: July 24, 2024
 - Tags: React, Framer Motion, Scroll Indicator, useScroll, useTransform, UI Components, Frontend
 

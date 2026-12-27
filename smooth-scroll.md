@@ -2,7 +2,7 @@
 
 > How to add buttery smooth scrolling to a Next.js app using Lenis, GSAP ScrollTrigger, and Locomotive Scroll. The tradeoffs, the setup, and when you actually need it.
 
-- URL: https://pulkit.blog/smooth-scroll/
+- URL: https://pulkit.blog/smooth-scroll
 - Published: March 3, 2026
 - Tags: Next.js, Scroll, GSAP, Lenis, Web Development, Frontend
 
@@ -16,10 +16,7 @@ By default, the browser scrolls in discrete steps. On most systems, each scroll 
 
 Smooth scrolling replaces the browser's native scroll with a virtual one. Instead of jumping, the page lerps (linearly interpolates) toward the target scroll position over time. The result is that buttery, weighted feeling where the page seems to coast to a stop instead of snapping.
 
-```text
-Native scroll:   Jump → Jump → Jump → Stop
-Smooth scroll:   Ease ~~~~ Glide ~~~~ Coast → Settle
-```
+![Native scroll jumps between a few stops; smooth scroll glides and settles](https://pulkit.blog/assets/content/blogs/smooth-scroll/jump-or-glide.webp)
 
 Under the hood, most smooth scroll libraries do the same thing:
 
@@ -480,7 +477,7 @@ Start with Lenis if you want something lightweight. Add GSAP ScrollTrigger if yo
 
 The best smooth scroll implementations are the ones you barely notice. The page just feels good. That's the goal.
 
-If you have questions or want to share what you built, reach out on any of my [socials](https://pulkit.page/contact/). Happy scrolling!
+If you have questions or want to share what you built, reach out on any of my [socials](https://pulkit.page/contact). Happy scrolling!
 
 ## Related writing
 

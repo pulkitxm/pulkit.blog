@@ -2,7 +2,7 @@
 
 > Integrate AWS S3 with Node.js using the @aws-sdk/client-s3 S3 client to upload files and images and manage buckets in your app.
 
-- URL: https://pulkit.blog/aws-s3-with-nodejs/
+- URL: https://pulkit.blog/aws-s3-with-nodejs
 - Published: August 8, 2024
 - Tags: AWS, S3, Node.js, S3 Client, AWS SDK, File Upload, Cloud Storage, Backend
 

@@ -2,7 +2,7 @@
 
 > Build a Resend contact form in Next.js using Server Actions and React email templates, then verify a custom domain to reach the inbox.
 
-- URL: https://pulkit.blog/contact-form-with-resend/
+- URL: https://pulkit.blog/contact-form-with-resend
 - Published: December 13, 2024
 - Tags: Resend, Contact Form, Next.js, Email, Server Actions, Resend API, Web Development
 

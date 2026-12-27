@@ -2,7 +2,7 @@
 
 > A plain-language look at how to put an MCP server in front of a Hono API, reuse your existing auth and OpenAPI file, and let tools generate themselves from your routes.
 
-- URL: https://pulkit.blog/mcp-server-that-writes-itself/
+- URL: https://pulkit.blog/mcp-server-that-writes-itself
 - Published: April 22, 2026
 - Tags: MCP, Hono, OpenAPI, Next.js, AI, Agents, TypeScript
 
@@ -43,7 +43,7 @@ The model chooses **tools** on its own. The app or the user often pulls in **res
 
 A typical session looks like this:
 
-![MCP session sequence: Client and Server exchange initialize, serverInfo, notifications/initialized, tools/list, resources/list, prompts/list, and tools/call with JSON-RPC style messages.](https://pulkit.blog/assets/content/blogs/mcp-server-that-writes-itself/typical-session.webp)
+![MCP session: the client sends initialize, gets serverInfo and capabilities, confirms, lists tools, resources, and prompts, then sends tools/call and receives content.](https://pulkit.blog/assets/content/blogs/mcp-server-that-writes-itself/typical-session.webp)
 
 The spec allows two ways to connect. **stdio** is for a local process the editor starts on your machine. **HTTP** is for a URL on the public internet, which is what you want for a live product. The client `POST`s JSON to something like `https://noveum.ai/api/mcp` and sends your bearer token in a header. No install on the user's laptop. Some setups also use streaming responses for long tasks, but a plain request and response is enough to start.
 
@@ -63,16 +63,7 @@ The catch is that vague docs hurt agents more than they hurt people. A summary t
 
 You can run the MCP handler inside the same Next.js app as your API. No second service, no extra port. The flow looks like this:
 
-```text
-┌────────────┐     ┌─────────────┐     ┌────────────────────┐     ┌─────────┐
-│    IDE     │────▶│  Next.js    │────▶│  withMcpAuth       │────▶│  Hono   │
-│ (Cursor)   │POST │  /api/mcp   │     │  + McpServer       │     │  app    │
-└────────────┘     └─────────────┘     └────────────────────┘     └─────────┘
-                                              │   │   │
-                                              │   │   └── prompts (hand-written)
-                                              │   └────── resources (curated GETs)
-                                              └────────── tools (from OpenAPI)
-```
+![The IDE posts to /api/mcp in Next.js, which passes through the MCP server with auth to the Hono app; the MCP server offers tools, resources, and prompts](https://pulkit.blog/assets/content/blogs/mcp-server-that-writes-itself/architecture.webp)
 
 You need four pieces:
 
@@ -450,7 +441,7 @@ MCP is not a second product. It is a thin front door on top of the API you alrea
 
 Tighten your spec first, then add the route. After that, new endpoints can show up as tools without you maintaining a hand-written list.
 
-If you want to trade notes on large APIs, weird schemas, or prompts for long-running jobs, you can use my [contact form](https://pulkit.page/contact/).
+If you want to trade notes on large APIs, weird schemas, or prompts for long-running jobs, you can use my [contact form](https://pulkit.page/contact).
 
 A tiny runnable version of this whole thing (Hono + OpenAPI + a \~200-line MCP handler, tools generated from the spec, deny list, walkthrough demo client) lives at [pulkitxm/systems → `ai-agents/mcp-server/`](https://github.com/pulkitxm/systems/tree/main/ai-agents/mcp-server). Clone it, `bun install`, `bun run server`, `bun run demo`, and you can watch an MCP session happen end to end.
 

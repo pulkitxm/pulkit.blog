@@ -2,12 +2,12 @@
 
 > Explore the world of NoSQL databases: Document DBs, Key-Value Stores, and Graph Databases. Learn when to use each type, their trade-offs, and why they scale horizontally out of the box.
 
-- URL: https://pulkit.blog/system-design/non-relational-databases/
+- URL: https://pulkit.blog/system-design/non-relational-databases
 - Published: January 8, 2026
 - Tags: Database, NoSQL, MongoDB, Redis, Neo4j
 - Part of: [System Design](https://pulkit.blog/system-design.md)
 
-![Non-Relational Databases](https://pulkit.blog/assets/content/blogs/non-relational-databases/types.webp)
+![Three kinds of non-relational database: document such as MongoDB, key-value such as Redis, and graph such as Neo4j](https://pulkit.blog/assets/content/blogs/non-relational-databases/types.webp)
 
 Non-relational databases, often called NoSQL databases, represent a broad category of databases that differ from traditional relational databases like MySQL, PostgreSQL, or Oracle. But here's the catch: while all relational databases share similar characteristics (SQL queries, rows and columns, ACID transactions), non-relational databases are not all alike. Each type has its own query language, storage mechanism, and set of guarantees.
 
@@ -33,7 +33,7 @@ Think of it as a trade-off: relational databases give you strong guarantees and 
 
 ## Document Databases
 
-![Document DB](https://pulkit.blog/assets/content/blogs/non-relational-databases/document-db.webp)
+![A database holds a collection, and each document in it has its own fields](https://pulkit.blog/assets/content/blogs/non-relational-databases/document-db.webp)
 
 Document databases are the closest to relational databases in the NoSQL world. They're mostly JSON-based and support complex queries including aggregations, filters, and sorting.
 
@@ -127,7 +127,7 @@ Different products have different attributes. A laptop has RAM and storage specs
 
 ## Key-Value Stores
 
-![Key-Value DB](https://pulkit.blog/assets/content/blogs/non-relational-databases/key-value-db.webp)
+![Keys such as user:emma each point to one value, read and written with GET, PUT, and DEL](https://pulkit.blog/assets/content/blogs/non-relational-databases/key-value-db.webp)
 
 Key-value stores are the simplest databases. They restrict access to basic operations: GET a key, PUT a key, DELETE a key. That's it.
 
@@ -252,32 +252,13 @@ If you limit your access patterns, you can use any database as a key-value store
 
 ## Graph Databases
 
-![Graph DB](https://pulkit.blog/assets/content/blogs/non-relational-databases/graph-db.webp)
+![A graph of friends Emma, Alex, and Olivia, linked to where they live and what they like](https://pulkit.blog/assets/content/blogs/non-relational-databases/graph-db.webp)
 
 Graph databases are for when you actually need graph algorithms. They store data as nodes, edges, and relationships, just like the graph data structures you studied in algorithms class.
 
 **Popular examples:** Neo4j, Amazon Neptune, DGraph
 
 ### What Makes Graphs Special
-
-```text
-Emma ──FRIENDS──> Alex
-│                 │
-LIVES_IN       FRIENDS
-│                 │
-v                 v
-Los Angeles    Olivia
-               │   │
-            LIKES  LIKES
-               │   │
-               v   v
-          Shopping Movies
-               ^
-               │
-            LIKES
-               │
-             Alex
-```
 
 Graph databases excel at traversing relationships. Finding "friends of friends," "people who like what my friends like," or "shortest path between two entities" are natural operations.
 
@@ -353,9 +334,7 @@ Just because you can model something as a graph doesn't mean you should use a gr
 
 You could model users and orders as:
 
-```text
-User ──placed──> Order ──contains──> Product
-```
+![A user placed an order, and the order contains a product](https://pulkit.blog/assets/content/blogs/non-relational-databases/orders-as-graph.webp)
 
 But if all you do is "given user ID, get their orders" or "given order ID, get order details," a key-value store or document DB is far better. Graph databases are optimized for traversing relationships and running graph algorithms, not for simple lookups.
 

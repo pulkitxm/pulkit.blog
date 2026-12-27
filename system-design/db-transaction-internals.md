@@ -2,7 +2,7 @@
 
 > Database transaction internals explained: how ACID, WAL, MVCC, and locking work across PostgreSQL, MySQL, and MongoDB to keep data consistent.
 
-- URL: https://pulkit.blog/system-design/db-transaction-internals/
+- URL: https://pulkit.blog/system-design/db-transaction-internals
 - Published: January 3, 2026
 - Tags: System Design, Database, Transactions, ACID, WAL, MVCC, Locking, PostgreSQL, MySQL, MongoDB
 - Part of: [System Design](https://pulkit.blog/system-design.md)
@@ -48,7 +48,7 @@ In this money transfer, both updates must succeed. If the first update executes 
 
 ACID is the cornerstone of transactional databases. These four properties ensure data integrity even when things go wrong. Let's understand each property and how databases implement them.
 
-![ACID properties diagram showing Atomicity, Consistency, Isolation, and Durability](https://pulkit.blog/assets/content/blogs/db-transaction-internals/acid-properties.webp)
+![ACID: atomicity, consistency, isolation, and durability](https://pulkit.blog/assets/content/blogs/db-transaction-internals/acid-properties.webp)
 
 ### Atomicity
 
