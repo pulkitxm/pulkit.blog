@@ -1,2 +1,0 @@
-async function i(){return(await fetch("/tiles.json")).json()}function y(){let n=new Image;return n.src="/assets/covers/thumbnails.webp",n}function r(n){return{column:n%16,row:Math.floor(n/16)}}function x(n,t,e,[a,l,o]){let{column:u,row:s}=r(e);n.drawImage(t,u*56,s*56,56,56,a,l,o,o)}function p(n,t){let{column:e,row:a}=r(n);return`url(/assets/covers/thumbnails.webp) ${-e*t}px ${-a*t}px / ${16*t}px auto`}function m(n){return n.map((t,e)=>({index:e,heat:t.heat})).sort((t,e)=>t.heat-e.heat).map(({index:t})=>t)}
-export{i,y,x,p,m};
