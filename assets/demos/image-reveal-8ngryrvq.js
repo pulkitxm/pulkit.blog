@@ -1,4 +1,4 @@
-import{A,I,C}from"./index.js";import{i}from"./index-6zst2n39.js";var n=850,a="rounded bg-neutral-200 px-1 dark:bg-neutral-800",u=(r)=>{let o=C(),e=o.slot();r.innerHTML=i("gap-4 p-6",I`
+import{A,I,C}from"./index.js";import{i}from"./index-md1379d2.js";var n=850,a="rounded bg-neutral-200 px-1 dark:bg-neutral-800",u=(r)=>{let o=C(),e=o.slot();r.innerHTML=i("gap-4 p-6",I`
     <div
       data-ref="panel"
       class="aspect-video w-full max-w-md overflow-hidden rounded-xl border border-neutral-200 shadow-md dark:border-neutral-700"

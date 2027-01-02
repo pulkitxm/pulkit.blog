@@ -1,4 +1,4 @@
-import{QA}from"./index-05g2ebz8.js";import{A,o,g,I,C}from"./index.js";import{i,t}from"./index-6zst2n39.js";var l="Click the button to simulate heavy JavaScript work on the main thread.",m="Main thread is busy. Notice the transform animation stays smooth while the layout animation stutters.",h=(a)=>{let s=C(),e=s.slot();a.innerHTML=i("gap-6 p-6",I`
+import{QA}from"./index-05g2ebz8.js";import{A,o,g,I,C}from"./index.js";import{i,t}from"./index-md1379d2.js";var l="Click the button to simulate heavy JavaScript work on the main thread.",m="Main thread is busy. Notice the transform animation stays smooth while the layout animation stutters.",h=(a)=>{let s=C(),e=s.slot();a.innerHTML=i("gap-6 p-6",I`
     ${g({className:"mb-2",label:"Add Main Thread Load",attrs:'data-ref="toggle"'})}
     <div class="flex flex-wrap items-center justify-center gap-8">
       <div class="flex flex-col items-center gap-3">

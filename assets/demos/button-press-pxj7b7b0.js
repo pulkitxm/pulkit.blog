@@ -1,4 +1,4 @@
-import{g,I}from"./index.js";import{i}from"./index-6zst2n39.js";var r=(e)=>{e.innerHTML=i("gap-8 p-4",I`
+import{g,I}from"./index.js";import{i}from"./index-md1379d2.js";var r=(e)=>{e.innerHTML=i("gap-8 p-4",I`
     <div class="flex gap-8">
       <div class="flex flex-col items-center gap-3">
         ${g({className:"bg-neutral-800 text-white hover:bg-neutral-700 active:scale-100 dark:bg-neutral-200 dark:text-neutral-900 dark:hover:bg-neutral-300",label:"No feedback"})}

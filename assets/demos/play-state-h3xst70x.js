@@ -1,4 +1,4 @@
-import{A,o,Q,I,aA,nA}from"./index.js";import{i,t}from"./index-6zst2n39.js";var p=(n)=>{let e=!1;n.innerHTML=i("gap-6 p-6",I`
+import{A,o,Q,I,aA,nA}from"./index.js";import{i,t}from"./index-md1379d2.js";var p=(n)=>{let e=!1;n.innerHTML=i("gap-6 p-6",I`
     <p class="text-center text-neutral-600 text-sm dark:text-neutral-300">Pause and resume the animation. The element picks up exactly where it left off.</p>
     <div class="relative h-16 w-72 overflow-hidden rounded-lg border-2 border-neutral-200 bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900">
       <div

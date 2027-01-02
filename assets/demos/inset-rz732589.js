@@ -1,4 +1,4 @@
-import{M}from"./index-158gxkvt.js";import{D,A,I}from"./index.js";import{i}from"./index-6zst2n39.js";var o=["top","right","bottom","left"],x=(a)=>{let t={bottom:0,left:0,right:0,top:0};a.innerHTML=i("gap-5 p-6",I`
+import{M}from"./index-1e7mkdcz.js";import{D,A,I}from"./index.js";import{i}from"./index-md1379d2.js";var o=["top","right","bottom","left"],x=(a)=>{let t={bottom:0,left:0,right:0,top:0};a.innerHTML=i("gap-5 p-6",I`
     <div
       class="relative h-44 w-full max-w-xs rounded-xl border border-neutral-200 bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-950"
       aria-hidden="true"

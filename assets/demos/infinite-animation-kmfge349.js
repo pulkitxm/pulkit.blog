@@ -1,4 +1,4 @@
-import{Q,I,oA}from"./index.js";import{i,t}from"./index-6zst2n39.js";var n=`
+import{Q,I,oA}from"./index.js";import{i,t}from"./index-md1379d2.js";var n=`
   @keyframes spin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }

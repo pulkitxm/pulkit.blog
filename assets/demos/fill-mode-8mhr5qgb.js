@@ -1,4 +1,4 @@
-import{A,v,g,I,C}from"./index.js";import{i,t,j}from"./index-6zst2n39.js";var c=(e)=>{let l=C(),r=l.slot();e.innerHTML=i("gap-6 p-6",I`
+import{A,v,g,I,C}from"./index.js";import{i,t,j}from"./index-md1379d2.js";var c=(e)=>{let l=C(),r=l.slot();e.innerHTML=i("gap-6 p-6",I`
     <p class="text-center text-neutral-600 text-sm dark:text-neutral-300">Both boxes scale from 1 to 2. Watch what happens when the animation ends.</p>
     <div class="flex flex-wrap items-center justify-center gap-12">
       <div class="flex flex-col items-center gap-3">

@@ -1,4 +1,4 @@
-import{L}from"./index-8vjpqc91.js";import{k,A,g,Q,I,xA}from"./index.js";var r=140,o=44,c=182,m=57,u=(e)=>{let n=`${Q(xA,"size-4 shrink-0")}<span>Button</span>`;e.innerHTML=I`<div class="flex size-full flex-col items-center justify-center gap-8 p-6">
+import{L}from"./index-v9enhekz.js";import{k,A,g,Q,I,xA}from"./index.js";var r=140,o=44,c=182,m=57,u=(e)=>{let n=`${Q(xA,"size-4 shrink-0")}<span>Button</span>`;e.innerHTML=I`<div class="flex size-full flex-col items-center justify-center gap-8 p-6">
     <div class="flex flex-col gap-8 sm:flex-row sm:gap-16">
       <div class="flex w-50 flex-col items-center gap-4">
         <p class="font-medium text-neutral-700 text-sm dark:text-neutral-300">Using width + height</p>

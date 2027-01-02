@@ -1,4 +1,4 @@
-import{A,I}from"./index.js";import{i}from"./index-6zst2n39.js";var g=(n)=>{let r=50,a=!1;n.innerHTML=i("gap-4 p-6",I`
+import{A,I}from"./index.js";import{i}from"./index-md1379d2.js";var g=(n)=>{let r=50,a=!1;n.innerHTML=i("gap-4 p-6",I`
     <div
       data-ref="container"
       class="relative aspect-video w-full max-w-md cursor-ew-resize touch-none select-none overflow-hidden rounded-xl border border-neutral-200 shadow-md dark:border-neutral-700"

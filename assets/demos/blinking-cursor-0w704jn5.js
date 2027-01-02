@@ -1,4 +1,4 @@
-import{I}from"./index.js";import{i}from"./index-6zst2n39.js";var n=(t)=>{t.innerHTML=i("gap-8 p-6",I`
+import{I}from"./index.js";import{i}from"./index-md1379d2.js";var n=(t)=>{t.innerHTML=i("gap-8 p-6",I`
     <div class="flex items-center gap-0.5 rounded-lg bg-neutral-900 px-5 py-3 font-mono text-lg dark:bg-neutral-800">
       <span class="text-green-400">$</span>
       <span class="ml-2 text-neutral-200">npm start</span>

@@ -1,4 +1,4 @@
-import{I}from"./index.js";import{i}from"./index-6zst2n39.js";var s=(e)=>{e.innerHTML=i("gap-8 p-6",I`
+import{I}from"./index.js";import{i}from"./index-md1379d2.js";var s=(e)=>{e.innerHTML=i("gap-8 p-6",I`
     <div
       class="flex size-24 items-center justify-center rounded-xl bg-blue-500 font-semibold text-white"
       style="animation: demo-fade-in 1s ease"

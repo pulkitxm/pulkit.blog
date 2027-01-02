@@ -1,4 +1,4 @@
-import{A,g,I}from"./index.js";import{B}from"./index-8jvjtsmp.js";import{i,t}from"./index-6zst2n39.js";var n=32,u={damping:20,stiffness:200,type:"spring"};function x(e,r){let s=e.getBoundingClientRect();return{x:r.clientX-s.left-n/2,y:r.clientY-s.top-n/2}}var v=(e)=>{e.innerHTML=i("gap-4 p-4",I`
+import{A,g,I}from"./index.js";import{B}from"./index-8jvjtsmp.js";import{i,t}from"./index-md1379d2.js";var n=32,u={damping:20,stiffness:200,type:"spring"};function x(e,r){let s=e.getBoundingClientRect();return{x:r.clientX-s.left-n/2,y:r.clientY-s.top-n/2}}var v=(e)=>{e.innerHTML=i("gap-4 p-4",I`
     <p class="text-center text-neutral-600 text-sm dark:text-neutral-400">Click rapidly in each box and compare how they handle interruptions</p>
     <div class="flex flex-wrap items-center justify-center gap-6">
       <div class="flex flex-col items-center gap-2">

@@ -1,4 +1,4 @@
-import{QA}from"./index-05g2ebz8.js";import{A,o,g,Q,I,C,TA,$A}from"./index.js";import{B}from"./index-8jvjtsmp.js";import{i,t}from"./index-6zst2n39.js";var b="Add items and load to see how CSS GPU acceleration outperforms JS under stress.",S="Under load: CSS animations stay smooth, JS animations may stutter.",U=(a)=>{let e=10,u=C(),c=u.slot(),r=[],p=[];a.innerHTML=i("gap-4 p-4",I`
+import{QA}from"./index-05g2ebz8.js";import{A,o,g,Q,I,C,TA,$A}from"./index.js";import{B}from"./index-8jvjtsmp.js";import{i,t}from"./index-md1379d2.js";var b="Add items and load to see how CSS GPU acceleration outperforms JS under stress.",S="Under load: CSS animations stay smooth, JS animations may stutter.",U=(a)=>{let e=10,u=C(),c=u.slot(),r=[],p=[];a.innerHTML=i("gap-4 p-4",I`
     <div class="flex flex-wrap items-center justify-center gap-4">
       <div class="flex items-center gap-2">
         ${g({variant:"outline",size:"icon",label:Q(TA,"size-4"),attrs:'data-ref="minus"'})}

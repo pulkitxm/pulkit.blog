@@ -1,4 +1,4 @@
-import{A,v,g,I,C}from"./index.js";import{i,t,j}from"./index-6zst2n39.js";function r(e,a){e.style.animation="demo-delayed-fade 0.5s ease",e.style.animationDelay="1s",e.style.animationFillMode=a}var f=(e)=>{let a=C(),n=a.slot();e.innerHTML=i("gap-6 p-6",I`
+import{A,v,g,I,C}from"./index.js";import{i,t,j}from"./index-md1379d2.js";function r(e,a){e.style.animation="demo-delayed-fade 0.5s ease",e.style.animationDelay="1s",e.style.animationFillMode=a}var f=(e)=>{let a=C(),n=a.slot();e.innerHTML=i("gap-6 p-6",I`
     <p class="text-center text-neutral-600 text-sm dark:text-neutral-300">Both boxes have a 1s delay before fading in. Watch what happens during the delay.</p>
     <div class="flex flex-wrap items-center justify-center gap-12">
       <div class="flex flex-col items-center gap-3">

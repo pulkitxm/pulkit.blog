@@ -1,4 +1,4 @@
-import{M}from"./index-158gxkvt.js";import{A,I}from"./index.js";import{i,t}from"./index-6zst2n39.js";var h=(e)=>{let a=45,s=800;e.innerHTML=i("gap-6 p-6",I`
+import{M}from"./index-1e7mkdcz.js";import{A,I}from"./index.js";import{i,t}from"./index-md1379d2.js";var h=(e)=>{let a=45,s=800;e.innerHTML=i("gap-6 p-6",I`
     <div class="flex flex-col gap-8 sm:flex-row sm:gap-12">
       <div class="flex flex-col items-center gap-3">
         <p class="font-medium text-neutral-700 text-sm dark:text-neutral-300">Without perspective</p>

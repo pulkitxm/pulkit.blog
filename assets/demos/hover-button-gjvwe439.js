@@ -1,4 +1,4 @@
-import{g,I}from"./index.js";import{i,t}from"./index-6zst2n39.js";var o=(e)=>{e.innerHTML=i("gap-6 p-6",I`
+import{g,I}from"./index.js";import{i,t}from"./index-md1379d2.js";var o=(e)=>{e.innerHTML=i("gap-6 p-6",I`
     <p class="text-center text-neutral-600 text-sm dark:text-neutral-400">Hover and click the buttons to feel the CSS transitions</p>
     <div class="flex flex-wrap items-center justify-center gap-6">
       ${g({className:"bg-blue-600 text-white shadow-sm hover:bg-blue-600 hover:shadow-lg active:shadow-md",label:"Shadow Shift",attrs:'style="transition: box-shadow 150ms ease-out"'})}

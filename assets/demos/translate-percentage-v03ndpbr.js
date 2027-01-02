@@ -1,4 +1,4 @@
-import{L}from"./index-8vjpqc91.js";import{A,I}from"./index.js";var d=(e)=>{e.innerHTML=I`<div class="flex size-full flex-col items-center justify-center gap-6 p-6">
+import{L}from"./index-v9enhekz.js";import{A,I}from"./index.js";var d=(e)=>{e.innerHTML=I`<div class="flex size-full flex-col items-center justify-center gap-6 p-6">
     <div class="flex flex-col gap-6 sm:flex-row sm:gap-12">
       <div class="flex flex-col items-center gap-3">
         <p class="font-medium text-neutral-700 text-sm dark:text-neutral-300">Small box (40px)</p>
@@ -14,5 +14,5 @@ import{L}from"./index-8vjpqc91.js";import{A,I}from"./index.js";var d=(e)=>{e.inn
       </div>
     </div>
     <div data-ref="slot" class="contents"></div>
-    <p class="max-w-sm text-center text-neutral-500 text-xs dark:text-neutral-400">Both use <code class="rounded bg-neutral-200 px-1 dark:bg-neutral-800">translateY(100%)</code>, same value, but the small box moves 40px (its height) and the large one 64px. Percentages are relative to the element’s own size.</p>
+    <p class="max-w-sm text-center text-neutral-500 text-xs dark:text-neutral-400">Both use <code class="rounded bg-neutral-200 px-1 dark:bg-neutral-800">translateY(100%)</code>, same value, but the small box moves 40px (its height) and the large one 64px. Percentages are relative to the element's own size.</p>
   </div>`;let r=A(e,"small",HTMLDivElement),s=A(e,"large",HTMLDivElement),t=L({variant:"outline",size:"sm",label1:"Apply translateY(100%)",label2:"Reset",onClick:()=>{t.swapped=!t.swapped;let a=t.swapped?"translateY(100%)":"translateY(0)";r.style.transform=a,s.style.transform=a}});A(e,"slot",HTMLDivElement).replaceWith(t.element)};export{d as mount};
